@@ -1,0 +1,392 @@
+{
+  "schema_version": "2.2.0",
+  "catalogue_id": "serie-mesures",
+  "catalogue_version": "1.2.2",
+  "type": "suivi",
+  "apprenant_id": "demo-anonyme",
+  "conservation_code": false,
+  "seuils": {
+    "fragile": 80,
+    "acquise": 90,
+    "preuves_min": 2
+  },
+  "intervalles_jours": [
+    3,
+    7,
+    15,
+    30
+  ],
+  "competences": [
+    {
+      "competence_id": "valeurs",
+      "statut": "acquise",
+      "score": 92,
+      "preuves": [
+        "tent-c",
+        "tent-d"
+      ]
+    },
+    {
+      "competence_id": "conditions",
+      "statut": "fragile",
+      "score": 85,
+      "preuves": [
+        "tent-a",
+        "tent-b"
+      ],
+      "derniere_utilisation": "2026-10-10"
+    },
+    {
+      "competence_id": "collections",
+      "statut": "acquise",
+      "score": 94,
+      "preuves": [
+        "tent-invites",
+        "tent-itineraire"
+      ]
+    }
+  ],
+  "tentatives": [
+    {
+      "id": "tent-c",
+      "exercice_id": "total-a",
+      "exercice_version": "1.2.2",
+      "date": "2026-10-07T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 92,
+      "temps_actif_s": 240,
+      "temps_ecoule_s": 320,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "debut": {
+        "date": "2026-10-07T14:52:00+02:00",
+        "ordre": 11
+      },
+      "ordre": 13,
+      "remise": "finale",
+      "evaluation_id": "validation-valeurs",
+      "passage_id": "resultat-valeurs",
+      "attestation": {
+        "empreinte_contenu": "1b208be46bf0264576f991a48879ad94d606d686fa82769c56567bd26e376419",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Renvoyer le prix multiplié par la quantité.",
+          "Écrire une expression Python qui respecte les types demandés."
+        ]
+      }
+    },
+    {
+      "id": "tent-d",
+      "exercice_id": "total-b",
+      "exercice_version": "1.2.2",
+      "date": "2026-10-08T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 95,
+      "temps_actif_s": 240,
+      "temps_ecoule_s": 320,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "debut": {
+        "date": "2026-10-08T14:52:00+02:00",
+        "ordre": 21
+      },
+      "ordre": 23,
+      "remise": "finale",
+      "evaluation_id": "validation-valeurs",
+      "passage_id": "resultat-valeurs",
+      "attestation": {
+        "empreinte_contenu": "bdebf2588081a94fc1c61ef64ec990ba9ad7f2b30794a0a335df40b4d4b068a3",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Renvoyer le nombre de secondes pour le nombre d’heures donné.",
+          "Écrire une expression Python qui respecte les types demandés."
+        ]
+      }
+    },
+    {
+      "id": "tent-a",
+      "exercice_id": "acces-atelier",
+      "exercice_version": "1.2.2",
+      "date": "2026-10-09T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 94,
+      "temps_actif_s": 240,
+      "temps_ecoule_s": 320,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "debut": {
+        "date": "2026-10-09T14:52:00+02:00",
+        "ordre": 31
+      },
+      "ordre": 33,
+      "remise": "finale",
+      "evaluation_id": "validation-conditions",
+      "passage_id": "resultat-conditions",
+      "attestation": {
+        "empreinte_contenu": "37825d094a03d775bca5b708b37f2523eacb1bc8c768399536e86fadd354ba4a",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Mettre en œuvre une décision avec la bonne borne.",
+          "Respecter la borne et prendre en compte les deux voies d’accès."
+        ]
+      }
+    },
+    {
+      "id": "tent-b",
+      "exercice_id": "livraison",
+      "exercice_version": "1.2.2",
+      "date": "2026-10-10T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 85,
+      "temps_actif_s": 240,
+      "temps_ecoule_s": 320,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "debut": {
+        "date": "2026-10-10T14:52:00+02:00",
+        "ordre": 41
+      },
+      "ordre": 43,
+      "remise": "finale",
+      "evaluation_id": "validation-conditions",
+      "passage_id": "resultat-conditions",
+      "attestation": {
+        "empreinte_contenu": "80d91281249cf056c3595ef11d694c42e788ef022c8bcb632cb60077ea6a8adb",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Calculer le prix correct au seuil et pour les deux options.",
+          "Mettre en œuvre une décision avec la bonne borne."
+        ]
+      }
+    },
+    {
+      "id": "tent-invites",
+      "exercice_id": "invites",
+      "date": "2026-10-11T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 96,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "exercice_version": "1.2.2",
+      "debut": {
+        "date": "2026-10-11T14:52:00+02:00",
+        "ordre": 51
+      },
+      "ordre": 53,
+      "remise": "finale",
+      "evaluation_id": "validation-collections",
+      "passage_id": "resultat-collections",
+      "attestation": {
+        "empreinte_contenu": "0904020909bcade991c49cb5565460510a0a5f11d6a43284f2d2a012ec58be99",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Construire une liste qui respecte l’ordre.",
+          "Renvoyer une nouvelle liste, ordre et doublons conservés."
+        ]
+      }
+    },
+    {
+      "id": "tent-itineraire",
+      "exercice_id": "itineraire",
+      "date": "2026-10-12T15:00:00+02:00",
+      "resultat": "reussite",
+      "score": 94,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "exercice_version": "1.2.2",
+      "debut": {
+        "date": "2026-10-12T14:52:00+02:00",
+        "ordre": 61
+      },
+      "ordre": 63,
+      "remise": "finale",
+      "evaluation_id": "validation-collections",
+      "passage_id": "resultat-collections",
+      "attestation": {
+        "empreinte_contenu": "49ebfefa9b63f89abd74b37819c6a62c70b61d114b35246a907f737a8080babf",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Construire une liste qui respecte l’ordre.",
+          "Extraire un préfixe ordonné indépendant de la source."
+        ]
+      }
+    }
+  ],
+  "rappels": [
+    {
+      "competence_id": "conditions",
+      "mode": "suspendu",
+      "palier": 0,
+      "date_base": "2026-10-10",
+      "suspendu_jusqu_au": "2026-10-20"
+    }
+  ],
+  "revisions": [
+    {
+      "competence_id": "conditions",
+      "date": "2026-10-12",
+      "resultat": "echec",
+      "origine": "ciblee"
+    }
+  ],
+  "recommandations": [
+    {
+      "id": "rev-conditions",
+      "type": "revision",
+      "competence_id": "conditions",
+      "raison": "Une preuve était fragile.",
+      "priorite": "haute",
+      "statut": "reportee",
+      "echeance": "2026-10-21",
+      "recuperation": {
+        "consigne": "De mémoire, prédis les trois résultats d’un tarif gratuit avant 16 ans pour les âges 15, 16 et 17.",
+        "critere": "Identifier le cas égal et justifier le tarif."
+      }
+    }
+  ],
+  "seances": [
+    {
+      "id": "seance-borne",
+      "mode": "cible",
+      "objectif": "Comprendre les bornes inclusives.",
+      "statut": "interrompue",
+      "debut": "2026-10-12T14:00:00+02:00",
+      "competence_id": "conditions",
+      "cours_id": "cours-seuil",
+      "exercice_id": "borne-mesures",
+      "exercice_version": "1.2.2",
+      "etape": "Cas égal au seuil",
+      "tentatives": [],
+      "prochaine_action": "Prédire la sortie sur 3, puis comparer au contrat."
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "resultat-conditions",
+      "evaluation_id": "validation-conditions",
+      "date": "2026-10-10T15:00:00+02:00",
+      "score": 89.5,
+      "tentatives": [
+        "tent-a",
+        "tent-b"
+      ],
+      "competences_demontrees": [
+        "conditions"
+      ],
+      "observations": [],
+      "remise_finale": true,
+      "statut_preuve": "documentee",
+      "ordre": 44,
+      "seuils_appliques": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "empreinte_ouverture": "65699fe3277136448c2c5ff6de1551e9dcae33d8b8bef1d0d5668b285f6ee3fd",
+      "soumission_finale": {
+        "date": "2026-10-10T15:00:00+02:00",
+        "ordre": 43
+      }
+    },
+    {
+      "id": "resultat-valeurs",
+      "evaluation_id": "validation-valeurs",
+      "date": "2026-10-08T15:00:00+02:00",
+      "score": 93.5,
+      "tentatives": [
+        "tent-c",
+        "tent-d"
+      ],
+      "competences_demontrees": [
+        "valeurs"
+      ],
+      "observations": [],
+      "remise_finale": true,
+      "statut_preuve": "documentee",
+      "ordre": 24,
+      "seuils_appliques": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "empreinte_ouverture": "4d842fa144f0762bafafef2e65aca204209b194446629dac4472bdf39ea0c7a6",
+      "soumission_finale": {
+        "date": "2026-10-08T15:00:00+02:00",
+        "ordre": 23
+      }
+    },
+    {
+      "id": "resultat-collections",
+      "evaluation_id": "validation-collections",
+      "date": "2026-10-12T15:00:00+02:00",
+      "score": 95,
+      "tentatives": [
+        "tent-invites",
+        "tent-itineraire"
+      ],
+      "competences_demontrees": [
+        "collections"
+      ],
+      "observations": [],
+      "remise_finale": true,
+      "statut_preuve": "documentee",
+      "ordre": 64,
+      "seuils_appliques": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "empreinte_ouverture": "5ca2632e7f0215c806369f5257764305355167fe691064d922a1291a0bc6951a",
+      "soumission_finale": {
+        "date": "2026-10-12T15:00:00+02:00",
+        "ordre": 63
+      }
+    }
+  ],
+  "projets": [
+    {
+      "projet_id": "bilan-mesures",
+      "date": "2026-10-16",
+      "statut": "termine",
+      "bilan": "Les deux seuils et la liste vide ont été vérifiés."
+    },
+    {
+      "projet_id": "file-attente",
+      "date": "2026-10-21",
+      "statut": "termine",
+      "bilan": "La répartition conserve l’ordre et les doublons."
+    }
+  ],
+  "arrete_le": "2026-10-22T18:00:00+02:00",
+  "fuseau_horaire": "Europe/Paris"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Tutor"
+  short_description: "Tutorat Python, exercices et évaluations"
+  default_prompt: "Utilise $python-tutor pour m’aider à apprendre Python à mon rythme."

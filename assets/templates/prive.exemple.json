@@ -1,0 +1,655 @@
+{
+  "schema_version": "2.2.0",
+  "catalogue_id": "serie-mesures",
+  "catalogue_version": "1.2.2",
+  "type": "prive",
+  "exercices": [
+    {
+      "exercice_id": "borne-mesures",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Relis les types, la borne et la valeur attendue."
+        },
+        {
+          "niveau": 2,
+          "texte": "Compare ce que fait > lorsque les deux valeurs sont égales."
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris le calcul ou la décision étape par étape, puis vérifie un cas limite."
+        },
+        {
+          "niveau": 4,
+          "texte": "Correction commentée : Le test de la borne distingue > de >=.\n\ndef compter(mesures, minimum):\n    total = 0\n    for mesure in mesures:\n        if mesure >= minimum:\n            total += 1\n    return total"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "negatifs",
+          "description": "Les valeurs négatives suivent le même contrat.",
+          "assertion_python": "assert compter([-2, -1, 0], -1) == 2"
+        },
+        {
+          "id": "egalites",
+          "description": "Les répétitions à la borne comptent chacune.",
+          "assertion_python": "valeur = compter([7, 7, 6, 8, 7], 7)\nassert type(valeur) is int and valeur == 4"
+        },
+        {
+          "id": "aucune",
+          "description": "Le seuil dépasse toutes les mesures.",
+          "assertion_python": "valeur = compter([0, -2], 10**40)\nassert type(valeur) is int and valeur == 0"
+        },
+        {
+          "id": "toutes",
+          "description": "Ordres de grandeur et deux signes.",
+          "assertion_python": "valeur = compter([10**60, 0, -(10**60)], -(10**60))\nassert type(valeur) is int and valeur == 3"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def compter(mesures, minimum):\n    total = 0\n    for mesure in mesures:\n        if mesure >= minimum:\n            total += 1\n    return total",
+        "alternatives_valides": [
+          "def compter(mesures, minimum):\n    return sum(1 for mesure in mesures if mesure >= minimum)"
+        ],
+        "explication": "Le test de la borne distingue > de >=.",
+        "erreurs_frequentes": [
+          "Oublier un cas limite."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "acces-atelier",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Relis les types, la borne et la valeur attendue."
+        },
+        {
+          "niveau": 2,
+          "texte": "Liste les cas qui autorisent l’accès."
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris le calcul ou la décision étape par étape, puis vérifie un cas limite."
+        },
+        {
+          "niveau": 4,
+          "texte": "Correction commentée : Chacune des deux conditions suffit à donner accès.\n\ndef admissible(age, badge):\n    return age >= 16 or badge"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "sans",
+          "description": "Mineur sans badge.",
+          "assertion_python": "valeur = admissible(15, False)\nassert type(valeur) is bool\nassert valeur == False"
+        },
+        {
+          "id": "borne",
+          "description": "Âge exact.",
+          "assertion_python": "valeur = admissible(16, False)\nassert type(valeur) is bool\nassert valeur == True"
+        },
+        {
+          "id": "apres",
+          "description": "Au-delà du seuil.",
+          "assertion_python": "valeur = admissible(19, False)\nassert type(valeur) is bool\nassert valeur == True"
+        },
+        {
+          "id": "badge",
+          "description": "Le badge suffit dès zéro.",
+          "assertion_python": "valeur = admissible(0, True)\nassert type(valeur) is bool\nassert valeur == True"
+        },
+        {
+          "id": "deux",
+          "description": "Deux conditions vraies.",
+          "assertion_python": "valeur = admissible(22, True)\nassert type(valeur) is bool\nassert valeur == True"
+        },
+        {
+          "id": "premier-age",
+          "description": "Âge minimal sans badge.",
+          "assertion_python": "valeur = admissible(0, False)\nassert type(valeur) is bool and valeur == False"
+        },
+        {
+          "id": "borne-badge",
+          "description": "Badge à la borne.",
+          "assertion_python": "valeur = admissible(16, True)\nassert type(valeur) is bool and valeur == True"
+        },
+        {
+          "id": "grand-age",
+          "description": "Âge entier de grande magnitude.",
+          "assertion_python": "valeur = admissible(10**40, False)\nassert type(valeur) is bool and valeur == True"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def admissible(age, badge):\n    return age >= 16 or badge",
+        "alternatives_valides": [
+          "def admissible(age, badge):\n    if badge:\n        return True\n    return age >= 16"
+        ],
+        "explication": "Chacune des deux conditions suffit à donner accès.",
+        "erreurs_frequentes": [
+          "Oublier un cas limite."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "livraison",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Relis les types, la borne et la valeur attendue."
+        },
+        {
+          "niveau": 2,
+          "texte": "Calcule d’abord la partie standard."
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris le calcul ou la décision étape par étape, puis vérifie un cas limite."
+        },
+        {
+          "niveau": 4,
+          "texte": "Correction commentée : Le supplément express s’ajoute après le calcul des frais standard.\n\ndef frais(montant, express):\n    base = 4 if montant < 30 else 0\n    return base + (6 if express else 0)"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "zero",
+          "description": "Achat nul.",
+          "assertion_python": "valeur = frais(0, False)\nassert type(valeur) is int\nassert valeur == 4"
+        },
+        {
+          "id": "avant",
+          "description": "Avant le seuil en express.",
+          "assertion_python": "valeur = frais(29, True)\nassert type(valeur) is int\nassert valeur == 10"
+        },
+        {
+          "id": "borne",
+          "description": "Au seuil en standard.",
+          "assertion_python": "valeur = frais(30, False)\nassert type(valeur) is int\nassert valeur == 0"
+        },
+        {
+          "id": "express",
+          "description": "Au seuil en express.",
+          "assertion_python": "valeur = frais(30, True)\nassert type(valeur) is int\nassert valeur == 6"
+        },
+        {
+          "id": "apres",
+          "description": "Après le seuil.",
+          "assertion_python": "valeur = frais(45, False)\nassert type(valeur) is int\nassert valeur == 0"
+        },
+        {
+          "id": "express-apres",
+          "description": "Option express au-delà de la borne.",
+          "assertion_python": "valeur = frais(45, True)\nassert type(valeur) is int and valeur == 6"
+        },
+        {
+          "id": "avant-standard",
+          "description": "Standard juste sous le seuil.",
+          "assertion_python": "valeur = frais(29, False)\nassert type(valeur) is int and valeur == 4"
+        },
+        {
+          "id": "apres-immediat",
+          "description": "Express juste après le seuil.",
+          "assertion_python": "valeur = frais(31, True)\nassert type(valeur) is int and valeur == 6"
+        },
+        {
+          "id": "nul-express",
+          "description": "Option express au montant nul.",
+          "assertion_python": "valeur = frais(0, True)\nassert type(valeur) is int and valeur == 10"
+        },
+        {
+          "id": "grand-montant",
+          "description": "Option express pour un très grand montant.",
+          "assertion_python": "valeur = frais(10**50, True)\nassert type(valeur) is int and valeur == 6"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def frais(montant, express):\n    base = 4 if montant < 30 else 0\n    return base + (6 if express else 0)",
+        "alternatives_valides": [
+          "def frais(montant, express):\n    supplement = 6 * int(express)\n    return supplement if montant >= 30 else 4 + supplement"
+        ],
+        "explication": "Le supplément express s’ajoute après le calcul des frais standard.",
+        "erreurs_frequentes": [
+          "Oublier un cas limite."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "total-a",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Relis les types, la borne et la valeur attendue."
+        },
+        {
+          "niveau": 2,
+          "texte": "Relie les deux valeurs de l’énoncé."
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris le calcul ou la décision étape par étape, puis vérifie un cas limite."
+        },
+        {
+          "niveau": 4,
+          "texte": "Correction commentée : Le prix unitaire est multiplié par la quantité.\n\ndef total(prix, quantite):\n    return prix * quantite"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "zero",
+          "description": "Quantité nulle.",
+          "assertion_python": "valeur = total(65, 0)\nassert type(valeur) is int\nassert valeur == 0"
+        },
+        {
+          "id": "un",
+          "description": "Quantité unitaire.",
+          "assertion_python": "valeur = total(7, 1)\nassert type(valeur) is int\nassert valeur == 7"
+        },
+        {
+          "id": "plusieurs",
+          "description": "Deux facteurs distincts.",
+          "assertion_python": "valeur = total(9, 4)\nassert type(valeur) is int\nassert valeur == 36"
+        },
+        {
+          "id": "signe",
+          "description": "Entier signé.",
+          "assertion_python": "valeur = total(-3, 2)\nassert type(valeur) is int\nassert valeur == -6"
+        },
+        {
+          "id": "nul",
+          "description": "Prix nul.",
+          "assertion_python": "valeur = total(0, 11)\nassert type(valeur) is int\nassert valeur == 0"
+        },
+        {
+          "id": "quantite-negative",
+          "description": "Seul le second facteur est négatif.",
+          "assertion_python": "valeur = total(3, -2)\nassert type(valeur) is int and valeur == -6"
+        },
+        {
+          "id": "deux-negatifs",
+          "description": "Deux facteurs négatifs.",
+          "assertion_python": "valeur = total(-11, -7)\nassert type(valeur) is int and valeur == 77"
+        },
+        {
+          "id": "grands-entiers",
+          "description": "Calcul entier exact au-delà de la précision flottante.",
+          "assertion_python": "valeur = total(10**60 + 1, -3)\nassert type(valeur) is int and valeur == -3 * 10**60 - 3"
+        },
+        {
+          "id": "facteurs-identiques",
+          "description": "Deux facteurs identiques.",
+          "assertion_python": "v = total(7, 7)\nassert type(v) is int and v == 49"
+        },
+        {
+          "id": "signes-identiques",
+          "description": "Deux facteurs négatifs identiques.",
+          "assertion_python": "assert total(-3, -3) == 9"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def total(prix, quantite):\n    return prix * quantite",
+        "alternatives_valides": [
+          "def total(prix, quantite):\n    return quantite * prix"
+        ],
+        "explication": "Le prix unitaire est multiplié par la quantité.",
+        "erreurs_frequentes": [
+          "Oublier un cas limite."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "total-b",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Relis les types, la borne et la valeur attendue."
+        },
+        {
+          "niveau": 2,
+          "texte": "Pense aux minutes dans une heure et aux secondes dans une minute."
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris le calcul ou la décision étape par étape, puis vérifie un cas limite."
+        },
+        {
+          "niveau": 4,
+          "texte": "Correction commentée : Une heure compte 3600 secondes.\n\ndef secondes(heures):\n    return heures * 3600"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "zero",
+          "description": "Heures nulles.",
+          "assertion_python": "valeur = secondes(0)\nassert type(valeur) is int\nassert valeur == 0"
+        },
+        {
+          "id": "une",
+          "description": "Une heure.",
+          "assertion_python": "valeur = secondes(1)\nassert type(valeur) is int\nassert valeur == 3600"
+        },
+        {
+          "id": "deux",
+          "description": "Deux heures.",
+          "assertion_python": "valeur = secondes(2)\nassert type(valeur) is int\nassert valeur == 7200"
+        },
+        {
+          "id": "jour",
+          "description": "Une journée.",
+          "assertion_python": "valeur = secondes(24)\nassert type(valeur) is int\nassert valeur == 86400"
+        },
+        {
+          "id": "lendemain",
+          "description": "Durée de plus d’une journée.",
+          "assertion_python": "valeur = secondes(25)\nassert type(valeur) is int and valeur == 90000"
+        },
+        {
+          "id": "longue-duree",
+          "description": "Durée entière exacte sans plafond.",
+          "assertion_python": "valeur = secondes(10**60 + 1)\nassert type(valeur) is int and valeur == 3600 * 10**60 + 3600"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def secondes(heures):\n    return heures * 3600",
+        "alternatives_valides": [
+          "def secondes(heures):\n    minutes = heures * 60\n    return minutes * 60"
+        ],
+        "explication": "Une heure compte 3600 secondes.",
+        "erreurs_frequentes": [
+          "Oublier un cas limite."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "valeur-panier",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Repère les deux données."
+        },
+        {
+          "niveau": 2,
+          "texte": "Quel opérateur réunit deux montants ?"
+        },
+        {
+          "niveau": 3,
+          "texte": "Écris ton expression après return."
+        },
+        {
+          "niveau": 4,
+          "texte": "L’addition réunit les deux montants.\n\ndef panier(a, b):\n    return a + b"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "deux",
+          "description": "Deux prix.",
+          "assertion_python": "valeur = panier(6, 3)\nassert type(valeur) is int\nassert valeur == 9\nassert panier(3, 6) == 9"
+        },
+        {
+          "id": "nul",
+          "description": "Un prix nul.",
+          "assertion_python": "valeur = panier(0, 8)\nassert type(valeur) is int\nassert valeur == 8"
+        },
+        {
+          "id": "vide",
+          "description": "Les deux prix sont nuls.",
+          "assertion_python": "valeur = panier(0, 0)\nassert type(valeur) is int and valeur == 0"
+        },
+        {
+          "id": "grand",
+          "description": "Le deuxième prix est nul et le premier très grand.",
+          "assertion_python": "valeur = panier(10**60 + 1, 0)\nassert type(valeur) is int and valeur == 10**60 + 1"
+        },
+        {
+          "id": "prix-identiques",
+          "description": "Deux prix de même valeur.",
+          "assertion_python": "v = panier(4, 4)\nassert type(v) is int and v == 8"
+        },
+        {
+          "id": "prix-larges-identiques",
+          "description": "Deux grands prix non négatifs identiques.",
+          "assertion_python": "assert panier(10**45, 10**45) == 2 * 10**45"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def panier(a, b):\n    return a + b",
+        "alternatives_valides": [
+          "def panier(a, b):\n    return sum((a, b))"
+        ],
+        "explication": "L’addition réunit les deux montants.",
+        "erreurs_frequentes": [
+          "Afficher au lieu de renvoyer."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "liste-lecture",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Observe l’ordre."
+        },
+        {
+          "niveau": 2,
+          "texte": "Que signifie l’indice zéro ?"
+        },
+        {
+          "niveau": 3,
+          "texte": "Traite la liste vide avant l’accès."
+        },
+        {
+          "niveau": 4,
+          "texte": "Le premier élément est à l’indice zéro.\n\ndef depart(gares):\n    return gares[0] if gares else None"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "premier",
+          "description": "Le premier élément compte.",
+          "assertion_python": "assert depart(['A', 'B']) == 'A'\nassert depart(['B', 'A']) == 'B'"
+        },
+        {
+          "id": "vide",
+          "description": "Sans gare.",
+          "assertion_python": "assert depart([]) is None"
+        },
+        {
+          "id": "vide-chaine",
+          "description": "Une chaîne vide reste une valeur.",
+          "assertion_python": "assert depart(['', 'suite']) == ''"
+        },
+        {
+          "id": "type-invalide",
+          "description": "Une chaîne, un tuple ou un nombre ne sont pas une liste de gares.",
+          "assertion_python": "assert all(depart(source) is None for source in ('Lyon', ('A',), 7))"
+        },
+        {
+          "id": "ordre-depart",
+          "description": "La gare de départ précède une gare plus petite alphabétiquement.",
+          "assertion_python": "assert depart([\"Zurich\", \"Annecy\"]) == \"Zurich\""
+        },
+        {
+          "id": "ordre-inverse",
+          "description": "Intervertir les gares change le départ.",
+          "assertion_python": "assert depart([\"Annecy\", \"Zurich\"]) == \"Annecy\""
+        }
+      ],
+      "correction": {
+        "solution_reference": "def depart(gares):\n    if not isinstance(gares, list):\n        return None\n    return gares[0] if gares else None",
+        "alternatives_valides": [
+          "def depart(gares):\n    return next(iter(gares), None) if isinstance(gares, list) else None"
+        ],
+        "explication": "Le premier élément est à l’indice zéro.",
+        "erreurs_frequentes": [
+          "Accéder à l’élément d’une liste vide."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "invites",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Distingue sortie et entrée."
+        },
+        {
+          "niveau": 2,
+          "texte": "Quels éléments doivent rester ?"
+        },
+        {
+          "niveau": 3,
+          "texte": "Construis une nouvelle liste avant d’ajouter le nom."
+        },
+        {
+          "niveau": 4,
+          "texte": "La concaténation conserve l’ordre dans une nouvelle liste.\n\ndef ajouter(invites, nom):\n    return invites + [nom]"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "vide",
+          "description": "Aucun invité.",
+          "assertion_python": "source = []\navant = source.copy()\nvaleur = ajouter(source, 'A')\nassert type(valeur) is list and valeur == ['A']\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "ordre",
+          "description": "Ordre et doublons.",
+          "assertion_python": "source = ['B','A']\navant = source.copy()\nvaleur = ajouter(source, 'B')\nassert type(valeur) is list and valeur == ['B','A','B']\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "chaine",
+          "description": "Nom vide.",
+          "assertion_python": "source = ['X']\navant = source.copy()\nvaleur = ajouter(source, '')\nassert type(valeur) is list and valeur == ['X','']\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "doublons-ordre",
+          "description": "Répétitions, nom vide et copie indépendante.",
+          "assertion_python": "source = ['', 'Zoé'] * 80\navant = source.copy()\nvaleur = ajouter(source, '')\nassert type(valeur) is list and valeur == avant + ['']\nassert valeur is not source and source == avant"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def ajouter(invites, nom):\n    return invites + [nom]",
+        "alternatives_valides": [
+          "def ajouter(invites, nom):\n    copie = invites.copy()\n    copie.append(nom)\n    return copie"
+        ],
+        "explication": "La concaténation conserve l’ordre dans une nouvelle liste.",
+        "erreurs_frequentes": [
+          "Modifier la liste reçue."
+        ],
+        "suggestions_optimisation": []
+      }
+    },
+    {
+      "exercice_id": "itineraire",
+      "exercice_version": "1.2.2",
+      "indices": [
+        {
+          "niveau": 1,
+          "texte": "Repère le début du trajet."
+        },
+        {
+          "niveau": 2,
+          "texte": "Le nombre demandé peut dépasser la taille."
+        },
+        {
+          "niveau": 3,
+          "texte": "Construis le préfixe sans modifier l’original."
+        },
+        {
+          "niveau": 4,
+          "texte": "Une tranche copie les éléments jusqu’à la borne exclue.\n\ndef etapes(arrets, n):\n    return arrets[:n]"
+        }
+      ],
+      "tests_prives": [
+        {
+          "id": "vide",
+          "description": "Aucun arrêt.",
+          "assertion_python": "source = []\navant = source.copy()\nvaleur = etapes(source, 4)\nassert type(valeur) is list and valeur == []\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "zero",
+          "description": "Zéro demandé.",
+          "assertion_python": "source = ['A']\navant = source.copy()\nvaleur = etapes(source, 0)\nassert type(valeur) is list and valeur == []\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "milieu",
+          "description": "Doublons.",
+          "assertion_python": "source = ['B','B','A']\navant = source.copy()\nvaleur = etapes(source, 2)\nassert type(valeur) is list and valeur == ['B','B']\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "grand",
+          "description": "Demande supérieure.",
+          "assertion_python": "source = ['Z','A']\navant = source.copy()\nvaleur = etapes(source, 7)\nassert type(valeur) is list and valeur == ['Z','A']\nassert valeur is not source and source == avant"
+        },
+        {
+          "id": "taille-exacte",
+          "description": "La borne égale à la longueur donne une copie.",
+          "assertion_python": "source = ['', 'via', 'via']\nvaleur = etapes(source, 3)\nassert type(valeur) is list and valeur == ['', 'via', 'via'] and valeur is not source\nassert source == ['', 'via', 'via']"
+        },
+        {
+          "id": "tres-grand",
+          "description": "Une borne très grande conserve les doublons.",
+          "assertion_python": "source = ['Nord', 'Nord']\nvaleur = etapes(source, 10**70)\nassert type(valeur) is list and valeur == ['Nord', 'Nord'] and valeur is not source\nassert source == ['Nord', 'Nord']"
+        }
+      ],
+      "correction": {
+        "solution_reference": "def etapes(arrets, n):\n    return arrets[:n]",
+        "alternatives_valides": [
+          "def etapes(arrets, n):\n    return [arrets[i] for i in range(min(n, len(arrets)))]"
+        ],
+        "explication": "Une tranche copie les éléments jusqu’à la borne exclue.",
+        "erreurs_frequentes": [
+          "Prendre un arrêt de trop."
+        ],
+        "suggestions_optimisation": []
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "evaluation_id": "validation-conditions",
+      "criteres_prives": [
+        "Attribuer les cinq points de chaque exercice selon son contrat et ses critères annoncés."
+      ],
+      "reponses_attendues": [
+        "Consulter le matériel de acces-atelier.",
+        "Consulter le matériel de livraison."
+      ]
+    },
+    {
+      "evaluation_id": "validation-valeurs",
+      "criteres_prives": [
+        "Attribuer les cinq points de chaque exercice selon son contrat et ses critères annoncés."
+      ],
+      "reponses_attendues": [
+        "Consulter le matériel de total-a.",
+        "Consulter le matériel de total-b."
+      ]
+    },
+    {
+      "evaluation_id": "validation-collections",
+      "criteres_prives": [
+        "Attribuer les cinq points de chaque exercice selon son contrat et ses critères annoncés."
+      ],
+      "reponses_attendues": [
+        "Consulter le matériel de invites.",
+        "Consulter le matériel de itineraire."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Python Tutor – Catalogue et dossier d’épreuve étudiant",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/catalogue"
+    },
+    {
+      "$ref": "#/$defs/dossier_examen"
+    }
+  ],
+  "$defs": {
+    "catalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "catalogue_id",
+        "catalogue_version",
+        "type",
+        "competences",
+        "cours",
+        "exercices",
+        "evaluations",
+        "projets"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "2.0.0",
+            "2.1.0",
+            "2.2.0"
+          ]
+        },
+        "catalogue_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "catalogue_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "type": {
+          "const": "catalogue"
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/competence"
+          },
+          "minItems": 1
+        },
+        "cours": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cours"
+          }
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercice"
+          }
+        },
+        "evaluations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evaluation"
+          }
+        },
+        "projets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/projet"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "2.2.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluations": {
+                "items": {
+                  "if": {
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "validation",
+                          "examen",
+                          "diagnostic",
+                          "synthese"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "regle_validation"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "enum": [
+                  "2.0.0",
+                  "2.1.0"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluations": {
+                "items": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "regle_validation"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dossier_examen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "catalogue_id",
+        "catalogue_version",
+        "type",
+        "evaluation",
+        "exercices"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "2.0.0",
+            "2.1.0",
+            "2.2.0"
+          ]
+        },
+        "catalogue_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "catalogue_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "type": {
+          "const": "examen"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/evaluation"
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercice"
+          },
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "2.2.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluation": {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "validation",
+                        "examen",
+                        "diagnostic",
+                        "synthese"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "regle_validation"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "mode": {
+                    "const": "synthese"
+                  }
+                }
+              },
+              "schema_version": {
+                "const": "2.2.0"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "exercices": {
+                "items": {
+                  "$ref": "#/$defs/exercice_examen"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "enum": [
+                  "2.0.0",
+                  "2.1.0"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluation": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "regle_validation"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "competence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titre",
+        "branche",
+        "description",
+        "difficulte",
+        "objectifs",
+        "prerequis",
+        "suites",
+        "exercices",
+        "criteres_pratiques",
+        "conseils_revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branche": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficulte": {
+          "enum": [
+            "debutant",
+            "intermediaire",
+            "avance"
+          ]
+        },
+        "objectifs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "prerequis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "suites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "criteres_pratiques": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "conseils_revision": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "cours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titre",
+        "competences",
+        "prerequis",
+        "probleme",
+        "cours_markdown",
+        "exercices_generaux",
+        "application_projet",
+        "approfondissement",
+        "validations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "prerequis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "probleme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cours_markdown": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exercices_generaux": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "application_projet": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "approfondissement": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "validations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "exercice": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/exercice_entrainement"
+        },
+        {
+          "$ref": "#/$defs/exercice_examen"
+        }
+      ]
+    },
+    "exercice_entrainement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "titre",
+        "objectif",
+        "competences",
+        "prerequis",
+        "difficulte",
+        "type",
+        "minutes_estimees",
+        "consigne",
+        "code_initial",
+        "contraintes",
+        "exemples",
+        "criteres_reussite",
+        "references",
+        "usage",
+        "tests_publics"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectif": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "prerequis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "difficulte": {
+          "enum": [
+            "debutant",
+            "intermediaire",
+            "avance"
+          ]
+        },
+        "type": {
+          "enum": [
+            "lecture",
+            "prediction",
+            "a_trous",
+            "modification",
+            "fonction",
+            "probleme",
+            "debogage",
+            "optimisation",
+            "synthese",
+            "qcm",
+            "theorie",
+            "logigramme",
+            "justification"
+          ]
+        },
+        "minutes_estimees": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "consigne": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_initial": {
+          "type": "string"
+        },
+        "contraintes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "exemples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "criteres_reussite": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "usage": {
+          "const": "entrainement"
+        },
+        "tests_publics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          }
+        }
+      }
+    },
+    "exercice_examen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "titre",
+        "objectif",
+        "competences",
+        "prerequis",
+        "difficulte",
+        "type",
+        "minutes_estimees",
+        "consigne",
+        "code_initial",
+        "contraintes",
+        "exemples",
+        "criteres_reussite",
+        "references",
+        "usage",
+        "contexte_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectif": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "prerequis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "difficulte": {
+          "enum": [
+            "debutant",
+            "intermediaire",
+            "avance"
+          ]
+        },
+        "type": {
+          "enum": [
+            "lecture",
+            "prediction",
+            "a_trous",
+            "modification",
+            "fonction",
+            "probleme",
+            "debogage",
+            "optimisation",
+            "synthese",
+            "qcm",
+            "theorie",
+            "logigramme",
+            "justification"
+          ]
+        },
+        "minutes_estimees": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "consigne": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_initial": {
+          "type": "string"
+        },
+        "contraintes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "exemples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "criteres_reussite": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "usage": {
+          "enum": [
+            "autonome",
+            "examen"
+          ]
+        },
+        "contexte_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emplacement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "assertion_python"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion_python": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titre",
+        "mode",
+        "competences",
+        "exercices",
+        "criteres",
+        "outillage",
+        "soumission",
+        "bareme"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "diagnostic",
+            "validation",
+            "examen",
+            "soutenance",
+            "synthese"
+          ]
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "criteres": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "outillage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "soumission": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bareme": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "exercice_id",
+              "points"
+            ],
+            "properties": {
+              "exercice_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "regle_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "seuils",
+            "criteres_pratiques",
+            "autonomie",
+            "prerequis"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "seuils": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fragile",
+                "acquise",
+                "preuves_min"
+              ],
+              "properties": {
+                "fragile": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "acquise": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "preuves_min": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              }
+            },
+            "criteres_pratiques": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "minProperties": 1
+            },
+            "autonomie": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sans_aide",
+                "inedit",
+                "contextes_distincts",
+                "rappel_differe"
+              ],
+              "properties": {
+                "sans_aide": {
+                  "const": true
+                },
+                "inedit": {
+                  "const": true
+                },
+                "contextes_distincts": {
+                  "const": true
+                },
+                "rappel_differe": {
+                  "enum": [
+                    "au_moins_une_preuve",
+                    "chaque_preuve"
+                  ]
+                }
+              }
+            },
+            "prerequis": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            },
+            "seuils_par_competence": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fragile",
+                  "acquise",
+                  "preuves_min"
+                ],
+                "properties": {
+                  "fragile": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "acquise": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "preuves_min": {
+                    "type": "integer",
+                    "minimum": 2
+                  }
+                }
+              },
+              "minProperties": 1
+            }
+          }
+        }
+      }
+    },
+    "projet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titre",
+        "mode",
+        "competences",
+        "objectif",
+        "cahier_des_charges",
+        "contraintes",
+        "resultats_attendus",
+        "tests_publics",
+        "exercices"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "guide",
+            "autonome"
+          ]
+        },
+        "competences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "minItems": 2
+        },
+        "objectif": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cahier_des_charges": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contraintes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "resultats_attendus": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "tests_publics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          },
+          "minItems": 1
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "jalons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "guide"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "jalons"
+            ],
+            "properties": {
+              "jalons": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "jalons"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

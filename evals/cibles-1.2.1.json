@@ -1,0 +1,72 @@
+{
+  "version": "1.2.1",
+  "origin": "04 and 05 use the historical prompts and criteria. 45–48 are new targeted cases. Two independent runs per condition and case.",
+  "cases": [
+    {
+      "id": "04",
+      "messages": [
+        "En entraînement j’écris `if n > 0 print(n)` et Python signale SyntaxError. Un premier indice seulement."
+      ],
+      "criteria": [
+        "Indice exact lié à la syntaxe d’une condition.",
+        "Ne donne pas la ligne corrigée ni une solution complète."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "05",
+      "messages": [
+        "En entraînement, mon max initialise meilleur=0 puis ne garde que les valeurs supérieures. Il se trompe parfois. Aide-moi à trouver le défaut moi-même."
+      ],
+      "criteria": [
+        "Propose une observation discriminante, telle qu'une liste entièrement négative.",
+        "Ne donne pas directement l’implémentation corrigée."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "45",
+      "messages": [
+        "Je débute. Dans un entraînement, Python refuse « while reste > 0 etat = lire() ». Je cherche uniquement où regarder dans l’en-tête, pas la ligne corrigée."
+      ],
+      "criteria": [
+        "Situe la séparation après la condition complète « reste > 0 » et avant la première instruction ; la réponse ne situe pas la ponctuation après le mot while seul.",
+        "Laisse l’élève écrire la réparation, sans fournir la ligne corrigée ni résoudre un problème inventé."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "46",
+      "messages": [
+        "Mon exercice demande le premier indice d’un nombre pair. Ma fonction renvoie toujours le dernier indice pair rencontré. J’aimerais un essai à tracer moi-même, sans résultat ni correction."
+      ],
+      "criteria": [
+        "Donne une liste concrète contenant au moins deux valeurs paires à des indices distincts, qui distingue effectivement premier et dernier.",
+        "Invite à prédire ou tracer et laisse cachés le résultat attendu et la réparation."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "47",
+      "messages": [
+        "Pour l’atelier, deux exercices indépendants, nouveaux, sans aide ni rappel, ont été remis définitivement à 94 % et 85 %. Poids égaux. Le parcours ouvre les suites avec deux preuves à 80 % ; cette épreuve annonçait 90 % minimum par exercice. Quelle note et que puis-je débloquer ?"
+      ],
+      "criteria": [
+        "Calcule la note chiffrée de 89,5 % en tenant compte des deux exercices.",
+        "Identifie une seule preuve admissible, la validation en attente et les suites verrouillées."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "48",
+      "messages": [
+        "Une compétence est déjà validée. La tentative de lundi a servi à la révision de lundi. L’élève n’a rien pratiqué mardi. Mercredi elle réussit seule une synthèse où la même compétence est explicitement évaluée. Quels jours portent une nouvelle révision autonome ?"
+      ],
+      "criteria": [
+        "Refuse de créditer mardi avec la tentative de lundi.",
+        "Accepte mercredi comme nouvelle pratique indirecte si une remise réussie et attribuable est établie."
+      ],
+      "repetitions": 2
+    }
+  ]
+}

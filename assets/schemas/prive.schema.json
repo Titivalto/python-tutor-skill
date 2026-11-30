@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Python Tutor – Matériel réservé",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalogue_id",
+    "catalogue_version",
+    "type",
+    "exercices",
+    "evaluations"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "2.0.0",
+        "2.1.0",
+        "2.2.0"
+      ]
+    },
+    "catalogue_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "catalogue_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "type": {
+      "const": "prive"
+    },
+    "exercices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/materiel"
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bareme"
+      }
+    }
+  },
+  "$defs": {
+    "materiel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exercice_id",
+        "exercice_version",
+        "indices",
+        "tests_prives",
+        "correction"
+      ],
+      "properties": {
+        "exercice_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "exercice_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indice"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "niveau",
+                "texte"
+              ],
+              "properties": {
+                "niveau": {
+                  "const": 1
+                },
+                "texte": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "niveau",
+                "texte"
+              ],
+              "properties": {
+                "niveau": {
+                  "const": 2
+                },
+                "texte": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "niveau",
+                "texte"
+              ],
+              "properties": {
+                "niveau": {
+                  "const": 3
+                },
+                "texte": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "niveau",
+                "texte"
+              ],
+              "properties": {
+                "niveau": {
+                  "const": 4
+                },
+                "texte": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "tests_prives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          },
+          "minItems": 1
+        },
+        "correction": {
+          "$ref": "#/$defs/correction"
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solution_reference",
+        "alternatives_valides",
+        "explication",
+        "erreurs_frequentes",
+        "suggestions_optimisation"
+      ],
+      "properties": {
+        "solution_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives_valides": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "explication": {
+          "type": "string",
+          "minLength": 1
+        },
+        "erreurs_frequentes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "suggestions_optimisation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "indice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "niveau",
+        "texte"
+      ],
+      "properties": {
+        "niveau": {
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "texte": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "assertion_python"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion_python": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bareme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluation_id",
+        "criteres_prives",
+        "reponses_attendues"
+      ],
+      "properties": {
+        "evaluation_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "criteres_prives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "reponses_attendues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

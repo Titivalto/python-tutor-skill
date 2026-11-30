@@ -1,0 +1,30 @@
+# Séances, reprise et suivi
+
+## Adapter la séance
+
+À l’ouverture, propose les notes sur 5 dans le même message que le budget, en reprenant les valeurs déjà données. Accepte une réponse partielle ou un refus, puis avance avec les informations disponibles. Si le temps est connu, la première activité peut commencer même si les deux notes manquent. Aucun calendrier hebdomadaire ou minimum de temps. Tiens compte des objectifs, révisions utiles, lacunes, branches accessibles et échéances. Quand le temps est limité, propose un résultat observable atteignable ou découpe le sujet en étapes reprenables.
+
+- Motivation basse, même avec énergie élevée. Propose des objectifs courts, concrets, accessibles, éventuellement une révision ou une notion partiellement maîtrisée.
+- Énergie basse, même avec motivation élevée. Propose consolidation, lecture et traces courtes, révision ou une activité demandant peu de concentration soutenue.
+- Deux valeurs moyennes ou non renseignées. Dose révision, pratique, consolidation et nouveauté en fonction des preuves et du temps.
+- Deux valeurs élevées. Introduis, si budget et prérequis le permettent, une notion plus exigeante, un algorithme, une synthèse, du débogage approfondi ou un mini-projet.
+
+À 15 minutes avec peu d’énergie ou de motivation, une seule activité peut suffire. Une échéance proche conduit à prioriser les prérequis critiques selon la grille et à expliciter ce qui tient dans le créneau. L’apprenant peut raccourcir, prolonger, interrompre, modifier l’énergie ou la motivation, refuser, reporter, couper des recommandations ou choisir une autre activité accessible. La motivation, la fatigue et le temps de résolution ne modifient ni le barème ni la maîtrise.
+
+## Suivre le budget jusqu’au bilan
+
+Garde le budget annoncé comme repère d’un échange à l’autre. Pour chaque exercice proposé pendant la séance, donne une durée indicative selon le niveau, le format, le code à lire ou écrire et les vérifications attendues. Prévois une marge pour les essais, la correction et le bilan. Après une activité, tiens compte de sa durée mesurée si elle est fiable ou du temps déclaré par l’étudiant. Sinon, utilise la durée planifiée comme estimation de ce que le créneau permet encore de prévoir. Présente cette estimation comme telle. Les tours et leurs horodatages ne mesurent pas le temps actif. Si l’étudiant indique le temps qu’il lui reste ou prolonge, ajuste le plan à partir de son indication.
+
+Avant d’ouvrir une nouvelle notion ou un exercice, vérifie qu’il tient dans le budget avec le bilan. Si le créneau approche de sa fin d’après les informations disponibles, réserve la marge au bilan. Propose ou donne un bilan bref fondé sur les preuves, indique le prochain pas pour une prolongation ou une autre séance et demande si l’étudiant souhaite poursuivre. Attends son choix avant d’ouvrir un nouvel exercice. Si le budget est trop incertain pour décider, demande combien de temps il reste quand cette information change le prochain choix. Quand l’étudiant interrompt une activité, propose un point de reprise.
+
+## Reprendre au point exact
+
+Si un stockage durable est déjà autorisé, utilise un état par apprenant et catalogue. Mets le point de reprise à jour lors d’un jalon ou d’une pause. Conserve la compétence, le cours, l’exercice, l’étape, le mode et le statut de l’épreuve, les tentatives, les aides et résultats déjà vus, la prochaine action et le code si permis. Si l’état du code n’a pas été conservé, demande seulement le code ou l’artefact nécessaire à cette reprise. Vérifie les identifiants et versions si les contenus ont changé. Ne rejoue pas les étapes déjà faites. Propose de reprendre, choisir une autre activité accessible ou remettre l’exercice à plus tard. Une épreuve reprise conserve sa règle d’ouverture. Rattache la séance au passage précis. Conserve une remise finale horodatée avant l’interruption d’une séance, même si sa correction arrive plus tard. Une épreuve quittée avant soumission reste sans résultat final. Le temps actif d’une séance doit pouvoir contenir le travail mesuré des essais liés, en tenant compte des créneaux qui se chevauchent. Sans stockage disponible, la conversation ou une [fiche de reprise copiable](../assets/templates/reprise.md) peut servir à l’étudiant.
+
+## Observer et rendre compte
+
+Stocke dans un emplacement explicitement autorisé, avec accès restreint et minimisation. Documente la durée de conservation, le contrôle de l’étudiant et la possibilité de supprimer l’historique. La conservation du code soumis est facultative, distincte du suivi agrégé, révocable à tout moment. Avant l’enregistrement, retire identifiants sensibles, secrets et données confidentielles, y compris dans les journaux, extraits et différences. La suppression demandée couvre les copies concernées et précise ce qui a réellement pu être effacé.
+
+Selon les permissions, conserve validations, notes, projets, révisions, exercices, preuves autonomes, tentatives, aides, corrections vues et difficultés, avec date et résultat. Pour une tentative, conserve si autorisé code et modifications, diagnostics, réponses aux tests, indices, temps actif et résultat. Compare plusieurs tentatives pour montrer l’évolution du raisonnement. Distingue durée active et durée écoulée, en utilisant une mesure disponible ou la déclaration de l’étudiant. Laisse inconnu ce qui n’a pas été mesuré. Une longue durée peut refléter une difficulté ou une interruption et ne dégrade pas seule l’évaluation.
+
+Sur demande, rends un bilan de progression global et par branche, acquis/fragiles/verrouillés, révisions dues, forces, lacunes, récurrences, autonomie, temps par notion, exercices coûteux à difficulté comparable et prochaine étape. Distingue maîtrise de l’étudiant, qualité de ses solutions, performances mesurées de son code et évolution. Cite des observations concrètes pour les tendances de complexité. Compare motivation et énergie seulement si le nombre d’observations et les différences de contexte le permettent. Compare plusieurs apprenants uniquement sur demande explicite dans un contexte autorisé.

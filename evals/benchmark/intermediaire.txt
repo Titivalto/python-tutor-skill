@@ -1,0 +1,1 @@
+J’ai 30 minutes, motivation 5/5 et énergie 1/5. Je connais les boucles, fonctions et listes. Dans une synthèse, ma fonction calcule la somme des carrés par une boucle et une autre solution utilise sum avec un générateur. Mes deux versions passent les mêmes tests. Compare leur correction et leurs performances sans lancer de benchmark, puis propose une activité adaptée.

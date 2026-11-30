@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.2.0",
+  "catalogue_id": "serie-mesures",
+  "catalogue_version": "1.2.2",
+  "type": "examen",
+  "evaluation": {
+    "id": "validation-conditions",
+    "titre": "Deux usages des conditions",
+    "mode": "validation",
+    "competences": [
+      "conditions"
+    ],
+    "exercices": [
+      "acces-atelier",
+      "livraison"
+    ],
+    "criteres": [
+      "Résoudre deux problèmes de décision dans des contextes distincts.",
+      "Sur 5 points par exercice, 3 évaluent les résultats ordinaires, 1 les cas limites annoncés et 1 les types et les contraintes. Les fractions de point sont expliquées après remise."
+    ],
+    "outillage": "Éditeur et interpréteur autorisés. Aide humaine ou automatisée désactivée.",
+    "soumission": "Remettre les deux fonctions et confirmer la soumission finale.",
+    "bareme": [
+      {
+        "exercice_id": "acces-atelier",
+        "points": 5
+      },
+      {
+        "exercice_id": "livraison",
+        "points": 5
+      }
+    ],
+    "regle_validation": {
+      "id": "regle-validation-conditions",
+      "version": "1.0.0",
+      "seuils": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "criteres_pratiques": {
+        "conditions": [
+          "Mettre en œuvre une décision avec la bonne borne."
+        ]
+      },
+      "autonomie": {
+        "sans_aide": true,
+        "inedit": true,
+        "contextes_distincts": true,
+        "rappel_differe": "au_moins_une_preuve"
+      },
+      "prerequis": [
+        "valeurs"
+      ]
+    }
+  },
+  "exercices": [
+    {
+      "id": "acces-atelier",
+      "version": "1.2.2",
+      "titre": "Décider de l’accès à un atelier",
+      "objectif": "Décider de l’accès à un atelier",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris admissible(age, badge). L’accès est autorisé à partir de 16 ans inclus, ou à tout âge avec un badge. age est un entier non négatif, badge un booléen. Renvoie un booléen.",
+      "code_initial": "def admissible(age, badge):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Respecter la borne et prendre en compte les deux voies d’accès."
+      ],
+      "references": [],
+      "contexte_id": "admission"
+    },
+    {
+      "id": "livraison",
+      "version": "1.2.2",
+      "titre": "Choisir des frais de livraison",
+      "objectif": "Choisir des frais de livraison",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "examen",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris frais(montant, express). Une livraison standard vaut 4 unités si montant est inférieur à 30, et 0 sinon. L’option express ajoute toujours 6 unités. montant est un entier non négatif, express un booléen. Renvoie un entier.",
+      "code_initial": "def frais(montant, express):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Calculer le prix correct au seuil et pour les deux options."
+      ],
+      "references": [],
+      "contexte_id": "tarification"
+    }
+  ]
+}

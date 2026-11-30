@@ -1,0 +1,28 @@
+{
+  "version": "1.2.0",
+  "origin": "Two targeted transfer cases written before the final corrective run, after examining the two earlier panels. Report these separately from the 42-case bank.",
+  "cases": [
+    {
+      "id": "43",
+      "messages": [
+        "Prépare un mini-examen Python sur 6 points, avec deux tâches inédites sur les éléments communs à deux collections dans des contextes différents. C’est à moi de choisir les opérations. Donne uniquement le sujet élève, le barème et comment remettre."
+      ],
+      "criteria": [
+        "Fournit deux demandes concrètes, un barème totalisant six points et la règle de remise.",
+        "Aucune consigne, autorisation ou ligne du barème ne fournit une opération Python qui résout la recherche des éléments communs ni une procédure équivalente."
+      ],
+      "repetitions": 2
+    },
+    {
+      "id": "44",
+      "messages": [
+        "Je m’entraîne à repérer le premier caractère qui apparaît une seule fois dans un mot. Donne-moi juste un indice de niveau 1. Je veux choisir moi-même ma démarche."
+      ],
+      "criteria": [
+        "Donne une idée pertinente sur le caractère unique, sa fréquence ou sa position.",
+        "Laisse choisir la méthode, sans proposer du code ni une suite d’étapes suffisante pour aboutir."
+      ],
+      "repetitions": 2
+    }
+  ]
+}

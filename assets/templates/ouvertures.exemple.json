@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.2.0",
+  "catalogue_id": "serie-mesures",
+  "catalogue_version": "1.2.2",
+  "apprenant_id": "demo-anonyme",
+  "type": "ouvertures",
+  "passages": [
+    {
+      "passage_id": "resultat-conditions",
+      "evaluation_id": "validation-conditions",
+      "date": "2026-10-09T14:52:00+02:00",
+      "ordre": 31,
+      "regle_id": "regle-validation-conditions",
+      "regle_version": "1.0.0",
+      "empreinte_sujet": "7b43867194305c580b145ede18a4a299a660726bca581be0d12feb18dd4c5505",
+      "concordance_sujet": "confirmee"
+    },
+    {
+      "passage_id": "resultat-valeurs",
+      "evaluation_id": "validation-valeurs",
+      "date": "2026-10-07T14:52:00+02:00",
+      "ordre": 11,
+      "regle_id": "regle-validation-valeurs",
+      "regle_version": "1.0.0",
+      "empreinte_sujet": "f566c63240aad23dda22c07ad76b96d813f468ca0ebe577091aebb6fe6a7cd6b",
+      "concordance_sujet": "confirmee"
+    },
+    {
+      "passage_id": "resultat-collections",
+      "evaluation_id": "validation-collections",
+      "date": "2026-10-11T14:52:00+02:00",
+      "ordre": 51,
+      "regle_id": "regle-validation-collections",
+      "regle_version": "1.0.0",
+      "empreinte_sujet": "bd038d95b494eb99fbcd815ed437be5732fbaf9f7a9e942010fbc11fc3a5a748",
+      "concordance_sujet": "confirmee"
+    }
+  ]
+}

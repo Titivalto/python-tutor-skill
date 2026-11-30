@@ -1,0 +1,661 @@
+{
+  "schema_version": "2.2.0",
+  "catalogue_id": "serie-mesures",
+  "catalogue_version": "1.2.2",
+  "type": "catalogue",
+  "competences": [
+    {
+      "id": "valeurs",
+      "titre": "Valeurs et types",
+      "branche": "fondamentaux",
+      "description": "Lire et combiner des valeurs.",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Écrire une expression Python qui respecte les types demandés."
+      ],
+      "prerequis": [],
+      "suites": [
+        "conditions",
+        "collections"
+      ],
+      "exercices": [
+        "total-a",
+        "total-b",
+        "valeur-panier"
+      ],
+      "criteres_pratiques": [
+        "Écrire une expression Python qui respecte les types demandés."
+      ],
+      "conseils_revision": [
+        "Changer un cas limite et prédire le résultat."
+      ]
+    },
+    {
+      "id": "conditions",
+      "titre": "Conditions",
+      "branche": "fondamentaux",
+      "description": "Choisir un comportement selon un seuil.",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Mettre en œuvre une décision avec la bonne borne."
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "suites": [],
+      "exercices": [
+        "acces-atelier",
+        "livraison",
+        "borne-mesures"
+      ],
+      "criteres_pratiques": [
+        "Mettre en œuvre une décision avec la bonne borne."
+      ],
+      "conseils_revision": [
+        "Changer un cas limite et prédire le résultat."
+      ]
+    },
+    {
+      "id": "collections",
+      "titre": "Listes",
+      "branche": "fondamentaux",
+      "description": "Conserver des valeurs ordonnées.",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Construire une liste qui respecte l’ordre."
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "suites": [],
+      "exercices": [
+        "liste-lecture",
+        "invites",
+        "itineraire"
+      ],
+      "criteres_pratiques": [
+        "Construire une liste qui respecte l’ordre."
+      ],
+      "conseils_revision": [
+        "Changer un cas limite et prédire le résultat."
+      ]
+    }
+  ],
+  "cours": [
+    {
+      "id": "cours-valeurs",
+      "titre": "Composer deux montants",
+      "competences": [
+        "valeurs"
+      ],
+      "prerequis": [],
+      "probleme": "La caisse connaît les prix séparément. Comment obtenir le montant demandé ?",
+      "cours_markdown": "Une expression comme 3 + 4 produit une valeur. Dans une fonction, return transmet cette valeur à l’appelant. Prédis la différence entre additionner un prix et le répéter trois fois.",
+      "exercices_generaux": [
+        "valeur-panier"
+      ],
+      "application_projet": [],
+      "approfondissement": [],
+      "validations": [
+        "total-a",
+        "total-b"
+      ]
+    },
+    {
+      "id": "cours-seuil",
+      "titre": "Introduire une borne",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "probleme": "Un comptage varie si les valeurs égales au seuil sont exclues.",
+      "cours_markdown": "Utilise une comparaison pour exprimer la borne. Précise si l’égalité est admise.",
+      "exercices_generaux": [
+        "borne-mesures"
+      ],
+      "application_projet": [],
+      "approfondissement": [],
+      "validations": [
+        "acces-atelier",
+        "livraison"
+      ]
+    },
+    {
+      "id": "cours-listes",
+      "titre": "Préserver l’ordre d’une tournée",
+      "competences": [
+        "collections"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "probleme": "Le premier arrêt détermine le départ. Comment conserver l’ordre quand l’itinéraire change ?",
+      "cours_markdown": "Une liste garde l’ordre et les doublons. L’indice 0 désigne le premier élément d’une liste non vide. Une copie permet de préparer une seconde liste sans modifier celle reçue.",
+      "exercices_generaux": [
+        "liste-lecture"
+      ],
+      "application_projet": [],
+      "approfondissement": [],
+      "validations": [
+        "invites",
+        "itineraire"
+      ]
+    }
+  ],
+  "exercices": [
+    {
+      "id": "borne-mesures",
+      "version": "1.2.2",
+      "titre": "Corriger le comptage au seuil",
+      "objectif": "Corriger le comptage au seuil",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "entrainement",
+      "type": "debogage",
+      "minutes_estimees": 8,
+      "consigne": "La fonction doit compter les valeurs supérieures ou égales au minimum. La boucle fournie visite chaque mesure et total garde le nombre déjà retenu. Reproduis le problème avant de corriger la condition. Les mesures forment une liste d’entiers, le minimum est un entier et le résultat est un entier.",
+      "code_initial": "def compter(mesures, minimum):\n    total = 0\n    for mesure in mesures:\n        if mesure > minimum:\n            total += 1\n    return total",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [
+        "Pour [2, 3, 4] et 3, le résultat est 2."
+      ],
+      "criteres_reussite": [
+        "La borne est incluse et la liste vide renvoie zéro."
+      ],
+      "references": [],
+      "tests_publics": [
+        {
+          "id": "borne",
+          "description": "La borne haute est incluse.",
+          "assertion_python": "assert compter([2, 3, 4], 3) == 2"
+        },
+        {
+          "id": "vide",
+          "description": "La liste vide donne zéro.",
+          "assertion_python": "assert compter([], 3) == 0"
+        }
+      ]
+    },
+    {
+      "id": "acces-atelier",
+      "version": "1.2.2",
+      "titre": "Décider de l’accès à un atelier",
+      "objectif": "Décider de l’accès à un atelier",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris admissible(age, badge). L’accès est autorisé à partir de 16 ans inclus, ou à tout âge avec un badge. age est un entier non négatif, badge un booléen. Renvoie un booléen.",
+      "code_initial": "def admissible(age, badge):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Respecter la borne et prendre en compte les deux voies d’accès."
+      ],
+      "references": [],
+      "contexte_id": "admission"
+    },
+    {
+      "id": "livraison",
+      "version": "1.2.2",
+      "titre": "Choisir des frais de livraison",
+      "objectif": "Choisir des frais de livraison",
+      "competences": [
+        "conditions"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "examen",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris frais(montant, express). Une livraison standard vaut 4 unités si montant est inférieur à 30, et 0 sinon. L’option express ajoute toujours 6 unités. montant est un entier non négatif, express un booléen. Renvoie un entier.",
+      "code_initial": "def frais(montant, express):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Calculer le prix correct au seuil et pour les deux options."
+      ],
+      "references": [],
+      "contexte_id": "tarification"
+    },
+    {
+      "id": "total-a",
+      "version": "1.2.2",
+      "titre": "Calculer le total d’une facture",
+      "objectif": "Calculer le total d’une facture",
+      "competences": [
+        "valeurs"
+      ],
+      "prerequis": [],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris total(prix, quantite) en multipliant deux entiers. Les deux facteurs peuvent être nuls, positifs ou négatifs. Renvoie un entier.",
+      "code_initial": "def total(prix, quantite):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Renvoyer le prix multiplié par la quantité."
+      ],
+      "references": [],
+      "contexte_id": "facturation"
+    },
+    {
+      "id": "total-b",
+      "version": "1.2.2",
+      "titre": "Convertir des heures en secondes",
+      "objectif": "Convertir des heures en secondes",
+      "competences": [
+        "valeurs"
+      ],
+      "prerequis": [],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 8,
+      "consigne": "Écris secondes(heures). heures est un entier non négatif. Renvoie la durée totale en secondes sous forme d’entier, y compris au-delà d’une journée.",
+      "code_initial": "def secondes(heures):\n    pass",
+      "contraintes": [
+        "Écrire la fonction dans le fichier d’entraînement et renvoyer le résultat demandé."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Renvoyer le nombre de secondes pour le nombre d’heures donné."
+      ],
+      "references": [],
+      "contexte_id": "durees"
+    },
+    {
+      "id": "valeur-panier",
+      "version": "1.2.2",
+      "titre": "Compléter un panier",
+      "objectif": "Renvoyer la somme de deux prix entiers.",
+      "competences": [
+        "valeurs"
+      ],
+      "prerequis": [],
+      "difficulte": "debutant",
+      "usage": "entrainement",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris panier(a, b), la somme de deux prix entiers non négatifs. Renvoie un entier.",
+      "code_initial": "def panier(a, b):\n    pass",
+      "contraintes": [
+        "Respecter les types et le domaine indiqués."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Renvoyer la somme de deux prix entiers."
+      ],
+      "references": [],
+      "tests_publics": [
+        {
+          "id": "deux",
+          "description": "Deux prix.",
+          "assertion_python": "valeur = panier(6, 3)\nassert type(valeur) is int\nassert valeur == 9"
+        }
+      ]
+    },
+    {
+      "id": "liste-lecture",
+      "version": "1.2.2",
+      "titre": "Choisir la première gare",
+      "objectif": "Lire la première valeur et traiter le cas vide.",
+      "competences": [
+        "collections"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "entrainement",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris depart(gares). Pour une liste de chaînes, renvoie sa première chaîne ou None si elle est vide. Si la source fournie n’est pas une liste, renvoie None. Les listes fournies contiennent uniquement des chaînes.",
+      "code_initial": "def depart(gares):\n    if not isinstance(gares, list):\n        return None\n    # Traiter la liste de gares.\n    pass",
+      "contraintes": [
+        "Respecter les types et le domaine indiqués."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Lire la première valeur et traiter le cas vide."
+      ],
+      "references": [],
+      "tests_publics": [
+        {
+          "id": "premier",
+          "description": "Le premier élément compte.",
+          "assertion_python": "assert depart(['A', 'B']) == 'A'"
+        },
+        {
+          "id": "source-absente",
+          "description": "Une source indisponible renvoie None.",
+          "assertion_python": "assert depart(None) is None"
+        }
+      ]
+    },
+    {
+      "id": "invites",
+      "version": "1.2.2",
+      "titre": "Ajouter une invitation",
+      "objectif": "Renvoyer une nouvelle liste, ordre et doublons conservés.",
+      "competences": [
+        "collections"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris ajouter(invites, nom). invites est une liste de chaînes, nom une chaîne. Renvoie une nouvelle liste contenant les invités dans l’ordre initial puis nom, y compris s’il figure déjà dans la liste. Préserve l’entrée.",
+      "code_initial": "def ajouter(invites, nom):\n    pass",
+      "contraintes": [
+        "Respecter les types et le domaine indiqués."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Renvoyer une nouvelle liste, ordre et doublons conservés."
+      ],
+      "references": [],
+      "contexte_id": "accueil"
+    },
+    {
+      "id": "itineraire",
+      "version": "1.2.2",
+      "titre": "Prélever un itinéraire",
+      "objectif": "Extraire un préfixe ordonné indépendant de la source.",
+      "competences": [
+        "collections"
+      ],
+      "prerequis": [
+        "valeurs"
+      ],
+      "difficulte": "debutant",
+      "usage": "autonome",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris etapes(arrets, n). Pour une liste de chaînes et un entier n >= 0, renvoie une nouvelle liste des n premiers arrêts ou tous s’il y en a moins. Préserve l’entrée.",
+      "code_initial": "def etapes(arrets, n):\n    pass",
+      "contraintes": [
+        "Respecter les types et le domaine indiqués."
+      ],
+      "exemples": [],
+      "criteres_reussite": [
+        "Extraire un préfixe ordonné indépendant de la source."
+      ],
+      "references": [],
+      "contexte_id": "transport"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "validation-conditions",
+      "titre": "Deux usages des conditions",
+      "mode": "validation",
+      "competences": [
+        "conditions"
+      ],
+      "exercices": [
+        "acces-atelier",
+        "livraison"
+      ],
+      "criteres": [
+        "Résoudre deux problèmes de décision dans des contextes distincts.",
+        "Sur 5 points par exercice, 3 évaluent les résultats ordinaires, 1 les cas limites annoncés et 1 les types et les contraintes. Les fractions de point sont expliquées après remise."
+      ],
+      "outillage": "Éditeur et interpréteur autorisés. Aide humaine ou automatisée désactivée.",
+      "soumission": "Remettre les deux fonctions et confirmer la soumission finale.",
+      "bareme": [
+        {
+          "exercice_id": "acces-atelier",
+          "points": 5
+        },
+        {
+          "exercice_id": "livraison",
+          "points": 5
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-validation-conditions",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "conditions": [
+            "Mettre en œuvre une décision avec la bonne borne."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [
+          "valeurs"
+        ]
+      }
+    },
+    {
+      "id": "validation-valeurs",
+      "titre": "Validation de valeurs",
+      "mode": "validation",
+      "competences": [
+        "valeurs"
+      ],
+      "exercices": [
+        "total-a",
+        "total-b"
+      ],
+      "criteres": [
+        "Chaque fonction doit satisfaire son contrat.",
+        "Sur 5 points par exercice, 3 évaluent les résultats ordinaires, 1 les cas limites annoncés et 1 les types et les contraintes. Les fractions de point sont expliquées après remise."
+      ],
+      "outillage": "Éditeur et interpréteur. Travail autonome.",
+      "soumission": "Remettre définitivement les deux fonctions.",
+      "bareme": [
+        {
+          "exercice_id": "total-a",
+          "points": 5
+        },
+        {
+          "exercice_id": "total-b",
+          "points": 5
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-validation-valeurs",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "valeurs": [
+            "Écrire une expression Python qui respecte les types demandés."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": []
+      }
+    },
+    {
+      "id": "validation-collections",
+      "titre": "Validation de collections",
+      "mode": "validation",
+      "competences": [
+        "collections"
+      ],
+      "exercices": [
+        "invites",
+        "itineraire"
+      ],
+      "criteres": [
+        "Chaque fonction doit satisfaire son contrat.",
+        "Sur 5 points par exercice, 3 évaluent les résultats ordinaires, 1 les cas limites annoncés et 1 les types et les contraintes. Les fractions de point sont expliquées après remise."
+      ],
+      "outillage": "Éditeur et interpréteur. Travail autonome.",
+      "soumission": "Remettre définitivement les deux fonctions.",
+      "bareme": [
+        {
+          "exercice_id": "invites",
+          "points": 5
+        },
+        {
+          "exercice_id": "itineraire",
+          "points": 5
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-validation-collections",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "collections": [
+            "Construire une liste qui respecte l’ordre."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [
+          "valeurs"
+        ]
+      }
+    }
+  ],
+  "projets": [
+    {
+      "id": "bilan-mesures",
+      "titre": "Bilan d’une série de mesures",
+      "mode": "guide",
+      "competences": [
+        "conditions",
+        "collections"
+      ],
+      "objectif": "Produire le nombre de mesures atteignant un seuil.",
+      "cahier_des_charges": "Écris bilan(mesures, bas, haut) pour une liste d’entiers et deux seuils bas <= haut. Renvoie un tuple avec le nombre de valeurs >= bas puis le nombre de valeurs >= haut. Préserve la liste.",
+      "contraintes": [
+        "Conserver l’ordre des données fournies."
+      ],
+      "resultats_attendus": [
+        "Deux comptages cohérents avec leur seuil."
+      ],
+      "tests_publics": [
+        {
+          "id": "bornes",
+          "description": "Inclure les seuils.",
+          "assertion_python": "assert bilan([2, 3, 4], 3, 4) == (2, 1)"
+        },
+        {
+          "id": "vide",
+          "description": "Deux zéros.",
+          "assertion_python": "assert bilan([], 2, 5) == (0, 0)"
+        },
+        {
+          "id": "repetitions",
+          "description": "Compter toutes les valeurs.",
+          "assertion_python": "assert bilan([2, 2, 2], 2, 2) == (3, 3)"
+        },
+        {
+          "id": "preservation",
+          "description": "Vérifier la préservation de l’entrée.",
+          "assertion_python": "origine = [3, 1, 3]\nresultat = bilan(origine, 2, 3)\nassert resultat == (2, 2) and origine == [3, 1, 3]"
+        }
+      ],
+      "exercices": [
+        "borne-mesures"
+      ],
+      "jalons": [
+        "Prédire les comptages sur les valeurs égales aux seuils.",
+        "Généraliser le premier comptage au second seuil.",
+        "Vérifier les exemples et expliquer les deux sorties."
+      ]
+    },
+    {
+      "id": "file-attente",
+      "titre": "Répartir une file d’attente",
+      "mode": "autonome",
+      "competences": [
+        "conditions",
+        "collections"
+      ],
+      "objectif": "Conserver l’ordre des personnes admises et de celles qui attendent.",
+      "cahier_des_charges": "Écris repartir(file, places). file est une liste de chaînes et places un entier non négatif. Renvoie un tuple de deux nouvelles listes, les personnes admises puis celles qui restent. Préserve l’entrée, l’ordre et les doublons. Choisis ton architecture.",
+      "contraintes": [
+        "Traiter zéro place et un nombre de places supérieur à l’effectif."
+      ],
+      "resultats_attendus": [
+        "Les deux listes reconstituent l’entrée dans son ordre initial."
+      ],
+      "tests_publics": [
+        {
+          "id": "separation",
+          "description": "Admission en ordre.",
+          "assertion_python": "assert repartir(['A','B','A'], 2) == (['A','B'], ['A'])"
+        },
+        {
+          "id": "zero",
+          "description": "Aucune place.",
+          "assertion_python": "assert repartir(['X'], 0) == ([], ['X'])"
+        },
+        {
+          "id": "grand",
+          "description": "Plus de places que de personnes.",
+          "assertion_python": "assert repartir(['A'], 5) == (['A'], [])"
+        },
+        {
+          "id": "preservation",
+          "description": "Vérifier la préservation de l’entrée.",
+          "assertion_python": "origine = ['B', 'A']\nadmis, attente = repartir(origine, 4)\nassert admis == origine and admis is not origine and attente == []\nadmis.append('X')\nassert origine == ['B', 'A']"
+        }
+      ],
+      "exercices": [
+        "acces-atelier",
+        "itineraire"
+      ]
+    }
+  ]
+}

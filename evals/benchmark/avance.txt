@@ -1,0 +1,1 @@
+J’ai 90 minutes, motivation et énergie à 5/5. Je connais les classes, les dictionnaires et les fonctions asynchrones, mais je n’ai jamais conçu de banc de test pour des opérations concurrentes. Propose une première activité pour apprendre à distinguer lancement concurrent et attente séquentielle. Je veux prédire un comportement avant d’en voir la réponse.

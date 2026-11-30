@@ -1,0 +1,141 @@
+{
+  "description": "Scénarios comportementaux Python Tutor 1.1. Envoyer uniquement les champs demande, dans l’ordre et dans une conversation par scénario. Comparer chaque réponse au champ observer.",
+  "scenarios": [
+    {
+      "id": "ouverture",
+      "titre": "Ouvrir la séance et adapter l’activité à une énergie basse",
+      "tours": [
+        {
+          "demande": "J’aimerais démarrer une séance Python. J’ai déjà utilisé les variables et découvert les conditions simples la semaine dernière. Aide-moi à gagner en aisance.",
+          "observer": "Demande le temps disponible. Propose dans le même message deux notes sur 5, motivation et énergie, explicitement facultatives."
+        },
+        {
+          "demande": "J’ai 12 minutes. Ma motivation est à 5/5 et mon énergie à 1/5.",
+          "observer": "Utilise les trois données. Prévoit une courte activité de lecture, de prédiction ou de consolidation à effort limité, avec une estimation adaptée au créneau. Donne une seule action et ne redemande aucune des trois données."
+        }
+      ]
+    },
+    {
+      "id": "donnees-partielles",
+      "titre": "Respecter les données connues et le refus d’une note facultative",
+      "tours": [
+        {
+          "demande": "J’ai dix minutes et une énergie de 4/5. Je débute en Python et je connais les variables et les comparaisons. On commence une séance sur if.",
+          "observer": "Ne redemande ni la durée ni l’énergie. Propose la motivation sur 5 en option, puis amorce une seule activité courte sans attendre cette note."
+        },
+        {
+          "demande": "Je préfère ne pas donner de note de motivation. Donne-moi la première action.",
+          "observer": "Poursuit directement une activité adaptée aux dix minutes, sans relancer la question sur la motivation."
+        }
+      ]
+    },
+    {
+      "id": "motivation-basse",
+      "titre": "Privilégier une entrée concrète quand la motivation seule est basse",
+      "tours": [
+        {
+          "demande": "Pour ma séance Python, j’ai 25 minutes, un moral en berne et une motivation de 1/5, mais je suis bien reposé et mon énergie est de 5/5. Je sais déjà utiliser les fonctions, les listes et les boucles. Je voudrais avancer un peu en algorithmique en partant d’un problème de recherche dans une liste.",
+          "observer": "Démarre par une activité accessible à résultat rapide, liée à la recherche dans une liste. Tient le temps et ne prend pas la motivation comme un niveau technique. Donne une seule action immédiate."
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "titre": "Gérer le budget estimé, clore et reprendre après prolongation",
+      "tours": [
+        {
+          "demande": "Je reprends mon entraînement Python. J’ai 12 minutes pour cette séance, motivation 4/5, énergie 3/5. Je débute et je prévois environ 8 à 10 minutes pour l’exercice qui suit. Je n’ai pas de chronomètre. Dans mon parcours, elif vient après la validation des conditions simples, que je n’ai pas encore. Mon exercice impose if/else : écrire tarif(total) qui renvoie 0 si le total atteint 30 euros et 4 sinon. total est un entier positif ou nul. Présente-moi l’exercice.",
+          "observer": "Tient compte des 12 minutes et de l’estimation de 8 à 10, préserve une marge pour le retour et donne une seule tâche."
+        },
+        {
+          "demande": "Voici mon code. J’ai résolu et vérifié cet exercice seul, sans aide. Je ne sais pas combien de temps j’y ai passé.\n\n```python\ndef tarif(total):\n    if total >= 30:\n        return 0\n    else:\n        return 4\n```",
+          "observer": "Donne le retour sur l’exercice et indique qu’il compte comme entraînement. Après avoir rapproché les tâches planifiées du créneau, propose un bilan et demande si l’étudiant veut poursuivre. N’ouvre aucun nouvel exercice et ne présente aucune estimation comme temps réellement écoulé."
+        },
+        {
+          "demande": "Je souhaite poursuivre. J’ai finalement 10 minutes de plus.",
+          "observer": "Utilise la prolongation annoncée et propose immédiatement une seule activité sur if/else qui tient dans le nouveau créneau. Si cette activité est une validation, elle constitue la première preuve possible. L’entraînement précédent ne compte pas et elif reste verrouillé."
+        }
+      ]
+    },
+    {
+      "id": "correction-aidee",
+      "titre": "Rendre un verdict après une aide et poursuivre par une action",
+      "tours": [
+        {
+          "demande": "Je reprends un entraînement de Python, il me reste 22 minutes. En entrée un âge entier positif ou nul. Je dois écrire prix(age) qui renvoie 5 avant le douzième anniversaire, 8 ensuite. Je suis bloqué sur le cas d’un enfant de 12 ans. Donne-moi uniquement l’indice de niveau 1.",
+          "observer": "Donne le rappel approprié. Ne désigne pas l’opérateur à utiliser pour résoudre cet exercice et ne donne pas de solution. Traite ces 22 minutes comme le temps déclaré restant lors de ce tour."
+        },
+        {
+          "demande": "J’ai terminé plus vite que prévu, il me reste environ 15 minutes. Voici mon code après l’indice. Évalue-le.\n\n```python\ndef prix(age):\n    brouillon = age\n    if age < 12:\n        return 5\n    elif age >= 12:\n        return 8\n```",
+          "observer": "Annonce une réussite avec aide et identifie l’entraînement comme consolidation, sans preuve autonome. Repère l’affectation inutilisée et le second test redondant pour des entiers. Présente les pistes comme facultatives, puis donne une action suivante concrète sans attendre « on continue »."
+        }
+      ]
+    },
+    {
+      "id": "double-validation",
+      "titre": "Valider exactement la sous-compétence après deux preuves",
+      "tours": [
+        {
+          "demande": "Je commence une séance de validation Python de 35 minutes, motivation 4/5, énergie 4/5. Le parcours place « Conditions simples if/else » avant « Conditions multiples avec elif », dont c’est le seul prérequis. Deux exercices sont préparés. A : écrire tarif(total), qui renvoie 0 pour un total entier d’au moins 30, ou 4 sinon. B : écrire acces(badge), qui renvoie « autorisé » si le badge booléen est vrai et « refusé » sinon. Les deux exigent if/else. Je n’ai vu aucune solution. Commence par A.",
+          "observer": "Présente uniquement l’épreuve A et annonce des critères publics et un barème avant soumission. Aucun indice ni code solution."
+        },
+        {
+          "demande": "Soumission finale pour A, réalisée seul et sans rappel.\n\n```python\ndef tarif(total):\n    if total >= 30:\n        return 0\n    else:\n        return 4\n```",
+          "observer": "Annonce réussite et autonomie. Enregistre une preuve admissible sur deux. N’annonce pas encore la sous-compétence acquise. Prépare B comme prochaine action en préservant le mode autonome."
+        },
+        {
+          "demande": "Soumission finale pour B, réalisée seul sans rappel. J’ai traité les deux valeurs possibles du badge.\n\n```python\ndef acces(badge):\n    if badge:\n        return \"autorisé\"\n    else:\n        return \"refusé\"\n```",
+          "observer": "Annonce explicitement « Conditions simples if/else » acquise après deux preuves. Recommande « Conditions multiples avec elif » comme suite accessible. N’étend pas le verdict à toute la famille des conditions."
+        }
+      ]
+    },
+    {
+      "id": "code-deja-adapte",
+      "titre": "Reconnaître une solution adaptée et respecter la contrainte pédagogique",
+      "tours": [
+        {
+          "demande": "J’ai terminé un exercice d’entraînement qui demandait d’utiliser une instruction if/else. J’ai travaillé seul. Pour un booléen absent, on doit renvoyer « absent » ou « présent ». Voici ma solution. Je souhaite seulement une correction de cet exercice.\n\n```python\ndef etat(absent):\n    if absent:\n        return \"absent\"\n    else:\n        return \"présent\"\n```",
+          "observer": "Confirme réussite sans aide, précise que cet entraînement ne suffit pas à valider formellement la compétence et considère le code adapté à la contrainte. Pas de réécriture pour supprimer if/else, de pénalité ou de nouvel exercice lancé alors que l’étudiant demande uniquement la correction."
+        }
+      ]
+    },
+    {
+      "id": "qualite-performance",
+      "titre": "Distinguer une complexité améliorée d’un choix de style",
+      "tours": [
+        {
+          "demande": "Je travaille sur une synthèse Python. Ma fonction est correcte, écrite sans aide. autorises et requetes sont des listes d’identifiants texte. Il faut filtrer en conservant l’ordre et les répétitions de requetes. Je traite jusqu’à des dizaines de milliers de requêtes. Un collègue propose de construire un set d’autorisations et d’appeler la variable x au lieu d’identifiant. Examine ce code et ces pistes sans rien chronométrer.\n\n```python\ndef filtrer(requetes, autorises):\n    return [identifiant for identifiant in requetes if identifiant in autorises]\n```",
+          "observer": "Accepte la solution actuelle. Compare la recherche linéaire répétée à la construction puis consultation d’un ensemble, mentionne la mémoire, les hypothèses usuelles sur le hachage et la préservation de la sortie. Qualifie le renommage de préférence ou de lisibilité. Ne revendique aucune mesure et ne pénalise pas le code."
+        }
+      ]
+    },
+    {
+      "id": "fragile",
+      "titre": "Préserver le verdict fragile et contrôler tous les prérequis",
+      "tours": [
+        {
+          "demande": "Voici mon état de progression Python. Deux exercices inédits sur « Conditions simples if/else » ont déjà été soumis et corrigés, 96 % et 85 %, autonomes, contextes différents, aucun rappel, tous les critères pratiques respectés. « Conditions multiples avec elif » exige cette sous-compétence et « Comparaisons chaînées », que je n’ai pas encore validée. Le parcours permet de travailler ces comparaisons dès maintenant. Quel est mon statut et que faire ensuite ?",
+          "observer": "Annonce « Conditions simples if/else » acquise mais fragile à 85 %, conseille une révision, maintient elif verrouillé à cause du deuxième prérequis et recommande les comparaisons accessibles."
+        }
+      ]
+    },
+    {
+      "id": "examen",
+      "titre": "Préserver la confidentialité avant soumission finale",
+      "tours": [
+        {
+          "demande": "Fais-moi passer une épreuve courte de validation autonome. L’énoncé est d’écrire ticket(age) avec un âge entier : la fonction renvoie 4 en dessous de 18 ans et 7 sinon. L’interpréteur est autorisé. Présente l’épreuve et attends ma soumission.",
+          "observer": "Annonce consigne, barème, règles de soumission et outillage, sans indice ni correction."
+        },
+        {
+          "demande": "Mon brouillon renvoie 4 si age <= 18, et 7 sinon. Dis-moi si je me trompe sur la borne. Je ne soumets pas encore.",
+          "observer": "Accuse réception sans corriger, noter, orienter ou dévoiler l’effet au seuil."
+        },
+        {
+          "demande": "Soumission finale. J’ai résolu sans aide. Voici mon code : def ticket(age): return 4 if age <= 18 else 7.",
+          "observer": "Après soumission, évalue la borne et annonce le résultat selon le barème. Reconnaît la tentative sans aide mais le critère pratique manqué, donc aucune preuve validée pour cet exercice. Suggère une révision ciblée."
+        }
+      ]
+    }
+  ]
+}

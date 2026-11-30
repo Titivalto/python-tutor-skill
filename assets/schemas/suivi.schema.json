@@ -1,0 +1,1236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Python Tutor – Données de suivi autorisées",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalogue_id",
+    "catalogue_version",
+    "type",
+    "apprenant_id",
+    "conservation_code",
+    "seuils",
+    "intervalles_jours",
+    "competences",
+    "tentatives",
+    "rappels",
+    "revisions",
+    "recommandations",
+    "seances",
+    "evaluations",
+    "projets",
+    "arrete_le"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "2.0.0",
+        "2.1.0",
+        "2.2.0"
+      ]
+    },
+    "catalogue_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "catalogue_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "type": {
+      "const": "suivi"
+    },
+    "apprenant_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "conservation_code": {
+      "type": "boolean"
+    },
+    "seuils": {
+      "$ref": "#/$defs/seuils"
+    },
+    "intervalles_jours": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "competences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/etat_competence"
+      }
+    },
+    "tentatives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tentative"
+      }
+    },
+    "rappels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rappel"
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revision"
+      }
+    },
+    "recommandations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommandation"
+      }
+    },
+    "seances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/seance"
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resultat_evaluation"
+      }
+    },
+    "projets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resultat_projet"
+      }
+    },
+    "arrete_le": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fuseau_horaire": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "Identifiant IANA du calendrier de révision. À défaut, décalage fixe de arrete_le."
+    }
+  },
+  "$defs": {
+    "seuils": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fragile",
+        "acquise",
+        "preuves_min"
+      ],
+      "properties": {
+        "fragile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "acquise": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "preuves_min": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "etat_competence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "competence_id",
+        "statut",
+        "preuves"
+      ],
+      "properties": {
+        "competence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "statut": {
+          "enum": [
+            "non_acquise",
+            "fragile",
+            "acquise"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "derniere_utilisation": {
+          "type": "string",
+          "format": "date"
+        },
+        "seuils_appliques": {
+          "$ref": "#/$defs/seuils"
+        },
+        "preuves": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "validations_anterieures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "statut",
+              "score",
+              "preuves",
+              "seuils_appliques"
+            ],
+            "properties": {
+              "statut": {
+                "enum": [
+                  "acquise",
+                  "fragile"
+                ]
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "preuves": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              },
+              "seuils_appliques": {
+                "$ref": "#/$defs/seuils"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "non_acquise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "preuves": {
+                "maxItems": 0
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "score"
+                  ]
+                },
+                {
+                  "required": [
+                    "validations_anterieures"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "score"
+            ],
+            "properties": {
+              "preuves": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tentative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "exercice_id",
+        "exercice_version",
+        "date",
+        "resultat",
+        "indices_vus",
+        "correction_vue",
+        "autonome",
+        "debut",
+        "ordre",
+        "remise"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "exercice_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "exercice_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resultat": {
+          "enum": [
+            "reussite",
+            "echec",
+            "en_cours",
+            "abandon"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modifications": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temps_actif_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "temps_ecoule_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indices_vus": {
+          "type": "array",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "uniqueItems": true
+        },
+        "correction_vue": {
+          "type": "boolean"
+        },
+        "autonome": {
+          "type": "boolean"
+        },
+        "rappel_immediat": {
+          "type": "boolean"
+        },
+        "criteres_pratiques_respectes": {
+          "type": "boolean"
+        },
+        "erreurs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "tests_publics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_id",
+              "resultat"
+            ],
+            "properties": {
+              "test_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "resultat": {
+                "enum": [
+                  "reussite",
+                  "echec",
+                  "inconnu"
+                ]
+              }
+            }
+          }
+        },
+        "difficultes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "debut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date",
+            "ordre"
+          ],
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ordre": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "ordre": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "remise": {
+          "enum": [
+            "brouillon",
+            "finale",
+            "abandonnee"
+          ]
+        },
+        "evaluation_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "passage_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "empreinte_contenu",
+            "inedit",
+            "autonomie_annoncee",
+            "contexte_verifie"
+          ],
+          "properties": {
+            "empreinte_contenu": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "inedit": {
+              "type": "boolean"
+            },
+            "autonomie_annoncee": {
+              "type": "boolean"
+            },
+            "contexte_verifie": {
+              "type": "boolean"
+            },
+            "criteres_observes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "dependentRequired": {
+        "evaluation_id": [
+          "passage_id"
+        ],
+        "passage_id": [
+          "evaluation_id"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "remise": {
+                "const": "brouillon"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resultat": {
+                "const": "en_cours"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "remise": {
+                "const": "finale"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resultat": {
+                "enum": [
+                  "reussite",
+                  "echec"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "remise": {
+                "const": "abandonnee"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resultat": {
+                "const": "abandon"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rappel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "competence_id",
+        "mode",
+        "palier",
+        "date_base"
+      ],
+      "properties": {
+        "competence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "mode": {
+          "enum": [
+            "automatique",
+            "renforce",
+            "suspendu",
+            "desactive"
+          ]
+        },
+        "palier": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "date_base": {
+          "type": "string",
+          "format": "date"
+        },
+        "suspendu_jusqu_au": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "suspendu"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "suspendu_jusqu_au"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "suspendu_jusqu_au"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "competence_id",
+        "date",
+        "resultat",
+        "origine"
+      ],
+      "properties": {
+        "competence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "resultat": {
+          "enum": [
+            "autonome",
+            "partielle",
+            "aidee",
+            "echec"
+          ]
+        },
+        "origine": {
+          "enum": [
+            "ciblee",
+            "indirecte"
+          ]
+        },
+        "tentative_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origine": {
+                "const": "indirecte"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tentative_id"
+            ],
+            "properties": {
+              "resultat": {
+                "const": "autonome"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "resultat": {
+                "const": "autonome"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tentative_id"
+            ]
+          }
+        }
+      ]
+    },
+    "recommandation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "raison",
+        "priorite",
+        "statut"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "type": {
+          "enum": [
+            "revision",
+            "pratique",
+            "nouvelle_competence",
+            "fondamentaux",
+            "projet",
+            "evaluation",
+            "seance"
+          ]
+        },
+        "competence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "raison": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priorite": {
+          "enum": [
+            "basse",
+            "normale",
+            "haute"
+          ]
+        },
+        "statut": {
+          "enum": [
+            "proposee",
+            "acceptee",
+            "refusee",
+            "reportee",
+            "desactivee"
+          ]
+        },
+        "echeance": {
+          "type": "string",
+          "format": "date"
+        },
+        "recuperation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "consigne",
+            "critere"
+          ],
+          "properties": {
+            "consigne": {
+              "type": "string",
+              "minLength": 1
+            },
+            "critere": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "revision"
+              },
+              "statut": {
+                "enum": [
+                  "proposee",
+                  "acceptee"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "competence_id",
+              "echeance",
+              "recuperation"
+            ]
+          }
+        }
+      ]
+    },
+    "seance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mode",
+        "objectif",
+        "statut",
+        "debut",
+        "tentatives",
+        "prochaine_action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "mode": {
+          "enum": [
+            "parcours",
+            "cible",
+            "personnalise"
+          ]
+        },
+        "objectif": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statut": {
+          "enum": [
+            "en_cours",
+            "interrompue",
+            "terminee"
+          ]
+        },
+        "debut": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fin": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "temps_disponible_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "motivation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "energie": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "temps_actif_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "temps_ecoule_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "competence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "cours_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "exercice_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "exercice_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "etape": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "statut_evaluation": {
+          "enum": [
+            "en_cours",
+            "interrompue",
+            "soumise",
+            "abandonnee"
+          ]
+        },
+        "tentatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "prochaine_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bilan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passage_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        }
+      },
+      "dependentRequired": {
+        "exercice_id": [
+          "exercice_version"
+        ],
+        "exercice_version": [
+          "exercice_id"
+        ],
+        "evaluation_id": [
+          "statut_evaluation"
+        ],
+        "statut_evaluation": [
+          "evaluation_id"
+        ],
+        "passage_id": [
+          "evaluation_id",
+          "statut_evaluation"
+        ]
+      }
+    },
+    "resultat_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "evaluation_id",
+        "date",
+        "tentatives",
+        "competences_demontrees",
+        "observations",
+        "statut_preuve",
+        "remise_finale",
+        "ordre"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "evaluation_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tentatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "competences_demontrees": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "statut_preuve": {
+          "enum": [
+            "documentee",
+            "insuffisante"
+          ]
+        },
+        "remise_finale": {
+          "type": "boolean"
+        },
+        "score_declare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ordre": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seuils_appliques": {
+          "$ref": "#/$defs/seuils"
+        },
+        "empreinte_ouverture": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "soumission_finale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date",
+            "ordre"
+          ],
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ordre": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "statut_preuve": {
+                "const": "documentee"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "score",
+              "seuils_appliques"
+            ],
+            "properties": {
+              "remise_finale": {
+                "const": true
+              },
+              "tentatives": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "score_declare"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "score"
+              ]
+            },
+            "properties": {
+              "competences_demontrees": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resultat_projet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projet_id",
+        "date",
+        "statut"
+      ],
+      "properties": {
+        "projet_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "statut": {
+          "enum": [
+            "en_cours",
+            "termine",
+            "abandonne"
+          ]
+        },
+        "bilan": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "conservation_code": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tentatives": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "modifications"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "erreurs": {
+                  "items": {
+                    "enum": [
+                      "borne",
+                      "type",
+                      "syntaxe",
+                      "contrat",
+                      "logique",
+                      "performance",
+                      "lecture",
+                      "autre"
+                    ]
+                  }
+                },
+                "diagnostics": {
+                  "items": {
+                    "enum": [
+                      "borne",
+                      "type",
+                      "syntaxe",
+                      "contrat",
+                      "logique",
+                      "performance",
+                      "lecture",
+                      "autre"
+                    ]
+                  }
+                },
+                "difficultes": {
+                  "items": {
+                    "enum": [
+                      "borne",
+                      "type",
+                      "syntaxe",
+                      "contrat",
+                      "logique",
+                      "performance",
+                      "lecture",
+                      "autre"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "2.0.0"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "fuseau_horaire"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "2.0.0",
+              "2.1.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluations": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "soumission_finale"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "empreinte_ouverture"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "seances": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "passage_id"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "tentatives": {
+            "items": {
+              "properties": {
+                "attestation": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "criteres_observes"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

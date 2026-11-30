@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Python Tutor – Registre indépendant à l’ouverture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "catalogue_id",
+    "catalogue_version",
+    "apprenant_id",
+    "passages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.2.0"
+    },
+    "type": {
+      "const": "ouvertures"
+    },
+    "catalogue_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "catalogue_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "apprenant_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passage_id",
+          "evaluation_id",
+          "date",
+          "ordre",
+          "regle_id",
+          "regle_version",
+          "empreinte_sujet",
+          "concordance_sujet"
+        ],
+        "properties": {
+          "passage_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "evaluation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ordre": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "regle_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "regle_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "empreinte_sujet": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "concordance_sujet": {
+            "enum": [
+              "confirmee",
+              "contradictoire",
+              "non_verifiee"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

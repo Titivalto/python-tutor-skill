@@ -1,0 +1,4 @@
+# Validation des exports et tests, Python 3.11+
+jsonschema==4.25.1
+rfc3339-validator==0.1.4
+tzdata==2026.6
