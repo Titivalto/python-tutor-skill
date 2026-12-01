@@ -1,8 +1,30 @@
 # Python Tutor
 
+[![Tests Python](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml) [![Dernière version](https://img.shields.io/github/v/release/Titivalto/python-tutor-skill)](https://github.com/Titivalto/python-tutor-skill/releases/latest) [![Licence MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [English](README.md) · [Tests et benchmark](docs/testing.md) · [Contrats d’export](docs/schemas.md)
 
 Python Tutor est un skill de tutorat conversationnel adaptatif en Python, avec des contrats d’export versionnés. Il accompagne un apprenant, ou un enseignant qui prépare des exercices, un parcours, un examen ou une soutenance. Il respecte la langue de l’apprenant.
+
+## Installation rapide
+
+Avec Node.js 22.20 ou une version plus récente et npm, exécutez cette commande dans le dépôt où vous utilisez Codex. Elle installe la version publiée dans `.agents/skills/python-tutor`.
+
+```sh
+npx skills add Titivalto/python-tutor-skill@v1.2.2 --skill python-tutor -a codex -y
+```
+
+Pour une installation sur tout votre compte, ajoutez `-g`. Si vous avez déjà une copie, [sauvegardez-la avant la mise à jour](#mettre-à-jour-désinstaller-restaurer). Vous pouvez aussi [installer l’archive ZIP](#installer-dans-codex).
+
+Ouvrez une nouvelle conversation Codex. Voici un exemple de séance.
+
+> **Élève** — `$python-tutor` J’ai cinq minutes pour comprendre `range(2, 7, 2)`. Commence par une prédiction.
+>
+> **Tuteur** — Quels nombres t’attends-tu à trouver dans `list(range(2, 7, 2))` ?
+>
+> **Élève** — Je pense que le dernier sera 7. Un indice ?
+>
+> **Tuteur** — Que t’indique le troisième argument de `range` sur l’écart entre deux nombres successifs ?
 
 ## Commencer
 

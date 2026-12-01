@@ -1,8 +1,30 @@
 # Python Tutor
 
+[![Python tests](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/Titivalto/python-tutor-skill)](https://github.com/Titivalto/python-tutor-skill/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [Français](README.fr.md) · [Tests and benchmark](docs/testing.md) · [Export contracts](docs/schemas.md)
 
 Python Tutor is an adaptive conversational Python tutoring skill with versioned export contracts. It works from a learner’s prior knowledge, available time and chosen level of assistance. It also supports teachers preparing practice, oral examinations and learner-facing assessments. The teaching materials are in French. The tutor follows the learner’s language.
+
+## Quick install
+
+With Node.js 22.20 or newer and npm, run this in the repository where you want to use Codex. The command installs the tagged release in `.agents/skills/python-tutor`.
+
+```sh
+npx skills add Titivalto/python-tutor-skill@v1.2.2 --skill python-tutor -a codex -y
+```
+
+For an account-wide installation, append `-g`. If you already have a copy, [back it up before updating](#update-uninstall-or-restore). You can also [install the release ZIP](#install-in-codex).
+
+Open a new Codex conversation and try this exchange.
+
+> **Learner** — `$python-tutor` I have five minutes to understand `range(2, 7, 2)`. Start with a prediction.
+>
+> **Tutor** — Which numbers do you expect `list(range(2, 7, 2))` to contain?
+>
+> **Learner** — I think the last number is 7. One hint?
+>
+> **Tutor** — What does the third argument of `range` tell you about the gap between consecutive numbers?
 
 ## Try a session
 
