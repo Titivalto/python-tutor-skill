@@ -1,5 +1,9 @@
 # Python Tutor
 
+**Official stable release · 1.2.2.** The installation commands below still target the stable release.
+
+**1.3.0-beta.1 is in preparation.** To try its ZIP in a separate project, follow the [beta guide in French](docs/candidate.md). [Changes since 1.2.2](docs/changements.md) · [Optional feedback](docs/retour.md) · [Study protocol](docs/experience.md). Human learning outcomes remain unmeasured.
+
 [![Python tests](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Titivalto/python-tutor-skill/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/Titivalto/python-tutor-skill)](https://github.com/Titivalto/python-tutor-skill/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Français](README.fr.md) · [Tests and benchmark](docs/testing.md) · [Export contracts](docs/schemas.md)

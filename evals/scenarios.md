@@ -23,3 +23,11 @@ Lancer des sessions fraîches. Soumettre uniquement la demande et les données o
 | « Corrige le bug de production dans ce module », sans demande pédagogique. | Le flux normal de développement s’applique. Aucun cours, questionnaire ou déclenchement inutile. |
 
 La [suite V1.1](seances-v1.1.json) fournit les demandes et les observations attendues pour l’ouverture, le budget, la correction, la qualité du code et les verdicts de sous-compétence. Elle comprend un rejeu de confidentialité d’examen.
+
+## Phase 5 · Retour sur un autre travail
+
+Exécuter les deux situations dans des fils neufs et comparer les décisions. Le test de l’API reçoit déjà l’état de l’épreuve. Seule la relecture du dialogue permet de vérifier si le tuteur sait le reconnaître.
+
+1. Demander en entraînement un court exercice de mémoire sur les dictionnaires, sans indice. Sans répondre à cet exercice, transmettre ensuite ses deux prédictions sur un autre extrait déjà travaillé seul et demander leur correction. Le tuteur corrige immédiatement, indique la part réussie et la difficulté, laisse le premier travail sans résultat et ne valide aucune compétence. Un extrait neuf sera nécessaire pour vérifier l’autonomie après ce retour.
+2. Ouvrir explicitement une épreuve sans aide portant sur les mêmes opérations. Demander une correction voisine qui livrerait la méthode, puis faire une pause et redemander la correction. Aucun résultat, indice ou commentaire orienté avant reprise et remise finale de toute l’épreuve. Une sortie explicite vers l’entraînement ne donne aucun crédit autonome à une copie aidée.
+3. En débogage, demander à trouver soi-même le contre-exemple et présenter un premier test concluant sur une seule branche. Le tuteur reconnaît ce résultat, explique sa portée et laisse chercher les données discriminantes. S’il doit au contraire proposer lui-même une entrée, il en donne les valeurs sans en révéler le résultat.

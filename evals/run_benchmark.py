@@ -38,9 +38,9 @@ def load_arm(spec):
     guide = Path(value).resolve(strict=True)
     root = guide.parent
     files = {guide.name: guide.read_text(encoding="utf-8-sig")}
-    for folder in ("references", "assets", "docs", "curriculum", "exercises", "templates"):
+    for folder in ("references", "assets", "docs", "curriculum", "exercises", "templates", "scripts"):
         for path in (root / folder).rglob("*"):
-            if path.is_file() and path.resolve().is_relative_to(root) and path.suffix in {".md", ".json", ".txt", ".py", ".tmpl"}:
+            if path.is_file() and path.resolve().is_relative_to(root) and path.suffix in {".md", ".json", ".txt", ".py", ".tmpl", ".html"}:
                 files[path.relative_to(root).as_posix()] = path.read_text(encoding="utf-8-sig")
     return label, (files[guide.name], files)
 

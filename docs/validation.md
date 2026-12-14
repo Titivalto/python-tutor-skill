@@ -1,5 +1,7 @@
 # Release validation
 
+**Local candidate 1.3.0-rc.7** · [Usage and evidence boundaries](candidate.md). Compare with the phase 5 audit package. Earlier validation results apply only to their named versions.
+
 ## 1.2.2
 
 The Windows suite passed 164 automated tests on Python 3.12.14. All 122 historical cases are included, with their assertion expressions preserved. The 42 new tests cover the public rule, independently retained opening receipt, mixed assessments, reminders, session chronology and time, exercise order and private marking criteria. The suite also exercises one assessment with a stricter competency-specific minimum. [Reproduction commands](testing.md)

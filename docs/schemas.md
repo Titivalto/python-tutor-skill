@@ -1,5 +1,11 @@
 # Export contracts and opening records
 
+**Preview 1.3.0-beta.1** · [Usage and evidence boundaries](candidate.md). Earlier validation results apply only to their named versions.
+
+The optional [phase 4 fields](personnalisation.md) extend the 3.0.0 development journal and the portable 1.1.0 profile. Historical formats retain their original semantics. Preferences and forecasts never count toward assessment evidence.
+
+For the phase 2 draft, see [capacity-specific rules, portable profiles, and migration](fondations.md). The reference below describes the earlier contracts.
+
 Python Tutor 1.2 uses JSON Schema Draft 2020-12. The five fictitious 2.2.0 envelopes in [the templates](../assets/templates/) share a catalogue ID and catalogue version. The French field names are part of the wire format. A skill release, a schema version and the version of a learning resource have separate lifetimes.
 
 | File | Intended reader | Contents |

@@ -1,5 +1,9 @@
 # Tests and reproducible comparisons
 
+**Local candidate 1.3.0-rc.7** · [Usage and evidence boundaries](candidate.md). Compare with the phase 5 audit package. Earlier validation results apply only to their named versions.
+
+For the isolated phase 4 implementation, see [personalisation trials](../evals/personnalisation.md), including the cross-feature design, multi-session replay and optional FSRS comparison.
+
 Run commands from the extracted skill directory. Use Python 3.11 or later. Create an isolated environment with `python -m venv .venv`. On Linux/macOS activate it with `. .venv/bin/activate`. On Windows PowerShell use `.\.venv\Scripts\Activate.ps1` or replace `python` below with `.\.venv\Scripts\python.exe`. If your system exposes Python as `python3`, use that interpreter to create the environment.
 
 ```sh
@@ -12,6 +16,18 @@ python -B scripts/verifier_liens.py assets/templates/catalogue.exemple.json --pr
 The Python validator applies Draft 2020-12 and checks RFC 3339 date/time formats. PowerShell is optional for contract 2. The original V1.1 suite used PowerShell 7.6. Keep that suite and its original fixtures together when reproducing the 17 historical tests. The current regression retains the same 17 test assertions with a cross-platform shape adapter. Use `python -B evals/replay_audit.py --skill path/to/trusted/v1.1/python-tutor` to contrast the same audit situations. A probe that the legacy vocabulary cannot express is labeled `not-representable`.
 
 The fixture tests execute only the trusted examples distributed here. The exercise tests check reference and alternate implementations and run named mutants against private assertions. Passing a finite set of tests is evidence for those inputs. Never point the fixture replay at untrusted code or a student's workspace. The production-facing export checker parses JSON and may inspect Python syntax statically. It never executes the Python strings in an export.
+
+## Phase 5 controls
+
+The discovery command includes the unchanged previous 462 tests. Run only the added regressions with `python -B -m unittest discover -s evals -p "test_p5_*.py" -v`. These include assisted attempts, independent opening records, shared time windows, evidence identity, archives, source transitions and benchmark aggregation. Offline test fixtures do not authorize any access to a learner's account or private conversation.
+
+The separate audit package includes the frozen cases, anonymous ballots, usage counters and offline recomputation script for the three conditions. Its collection script uses a connected model and should only be run with explicit account access. Comparisons in the historical utilities expect a schedule manifest. Do not mix the primary panel with repetitions.
+
+## Phase 2 draft
+
+The discovery command also runs the duration, target, progress and profile tests. Run just the new deterministic tests with `python -B -m unittest discover -s evals -p "test_*_13.py" -v`. The [worked example](fondations.md) uses synthetic data. The [scenario notes](../evals/scenarios_fondations.md) distinguish code checks from conversation exercises. They do not measure outcomes for human learners.
+
+The 2.2.0 command above checks distribution against a complete private fixture. The 3.0.0 example has no private marking pack. It is a technical test of links and progress only. Run `python -B scripts/verifier_liens.py assets/templates/capacites/catalogue.exemple.json --examen assets/templates/capacites/examen.exemple.json --suivi assets/templates/capacites/suivi.exemple.json --ouvertures assets/templates/capacites/ouvertures.exemple.json --empreintes`. The warning about unavailable reserved material is expected. It does not authorize distribution.
 
 ## Release 1.2.2 regressions
 

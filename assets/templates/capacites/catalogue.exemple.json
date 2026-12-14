@@ -1,0 +1,555 @@
+{
+  "schema_version": "3.0.0",
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "type": "catalogue",
+  "competences": [
+    {
+      "id": "lire",
+      "titre": "Lire une expression",
+      "branche": "valeurs",
+      "description": "Lire une expression",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Identifier les valeurs intermédiaires et leur rôle."
+      ],
+      "prerequis": [],
+      "suites": [
+        "predire",
+        "expliquer"
+      ],
+      "exercices": [
+        "reliure",
+        "tarif"
+      ],
+      "criteres_pratiques": [
+        "Identifier les valeurs intermédiaires et leur rôle."
+      ],
+      "conseils_revision": [
+        "Travailler sur une entrée inédite."
+      ],
+      "cible": {
+        "notion_id": "expressions",
+        "capacite": "comprehension",
+        "portee": "python"
+      }
+    },
+    {
+      "id": "predire",
+      "titre": "Prédire une condition",
+      "branche": "decisions",
+      "description": "Prédire une condition",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Prédire la branche prise et justifier la comparaison."
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "suites": [
+        "produire"
+      ],
+      "exercices": [
+        "colis",
+        "reservation"
+      ],
+      "criteres_pratiques": [
+        "Prédire la branche prise et justifier la comparaison."
+      ],
+      "conseils_revision": [
+        "Travailler sur une entrée inédite."
+      ],
+      "cible": {
+        "notion_id": "borne",
+        "capacite": "prediction",
+        "portee": "python"
+      }
+    },
+    {
+      "id": "expliquer",
+      "titre": "Expliquer une borne",
+      "branche": "decisions",
+      "description": "Expliquer une borne",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Relier la comparaison au comportement attendu."
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "suites": [],
+      "exercices": [
+        "stock",
+        "retard"
+      ],
+      "criteres_pratiques": [
+        "Relier la comparaison au comportement attendu."
+      ],
+      "conseils_revision": [
+        "Travailler sur une entrée inédite."
+      ],
+      "cible": {
+        "notion_id": "borne",
+        "capacite": "explication",
+        "portee": "python"
+      }
+    },
+    {
+      "id": "produire",
+      "titre": "Écrire une condition",
+      "branche": "decisions",
+      "description": "Écrire une condition",
+      "difficulte": "debutant",
+      "objectifs": [
+        "Produire une fonction et justifier son comportement à la limite."
+      ],
+      "prerequis": [
+        "predire"
+      ],
+      "suites": [],
+      "exercices": [
+        "remise",
+        "rayon"
+      ],
+      "criteres_pratiques": [
+        "Produire une fonction et justifier son comportement à la limite."
+      ],
+      "conseils_revision": [
+        "Travailler sur une entrée inédite."
+      ],
+      "cible": {
+        "notion_id": "borne",
+        "capacite": "ecriture",
+        "portee": "python"
+      }
+    }
+  ],
+  "cours": [],
+  "exercices": [
+    {
+      "id": "reliure",
+      "version": "1.0.0",
+      "titre": "Reliure",
+      "objectif": "Lire une expression",
+      "competences": [
+        "lire"
+      ],
+      "prerequis": [],
+      "difficulte": "debutant",
+      "type": "lecture",
+      "minutes_estimees": 6,
+      "consigne": "Décris le calcul du nombre de feuilles de quatre cahiers, chacun avec trois feuilles et deux gardes.",
+      "code_initial": "feuilles = 4 * (3 + 2)",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Identifier ce qui est compté avant la multiplication."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "reliure"
+    },
+    {
+      "id": "tarif",
+      "version": "1.0.0",
+      "titre": "Tarif",
+      "objectif": "Lire une expression",
+      "competences": [
+        "lire"
+      ],
+      "prerequis": [],
+      "difficulte": "debutant",
+      "type": "lecture",
+      "minutes_estimees": 6,
+      "consigne": "Que représente chaque opération dans le calcul de la monnaie après deux achats ?",
+      "code_initial": "reste = 50 - 2 * 12",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Indiquer le montant payé et la monnaie rendue."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "tarif"
+    },
+    {
+      "id": "colis",
+      "version": "1.0.0",
+      "titre": "Colis",
+      "objectif": "Prédire une condition",
+      "competences": [
+        "predire"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "prediction",
+      "minutes_estimees": 6,
+      "consigne": "Prédire la taxe pour des masses de 4, 5 et 6 kg. Justifier la limite.",
+      "code_initial": "taxe = 2 if masse > 5 else 0",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Donner les trois montants et expliquer le cas égal."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "colis"
+    },
+    {
+      "id": "reservation",
+      "version": "1.0.0",
+      "titre": "Reservation",
+      "objectif": "Prédire une condition",
+      "competences": [
+        "predire"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "prediction",
+      "minutes_estimees": 6,
+      "consigne": "Pour 3 places, prédire possible avec 2, 3 et 4 demandes et expliquer.",
+      "code_initial": "possible = demandes <= places",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Distinguer égalité et dépassement de capacité."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "reservation"
+    },
+    {
+      "id": "stock",
+      "version": "1.0.0",
+      "titre": "Stock",
+      "objectif": "Expliquer une borne",
+      "competences": [
+        "expliquer"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "justification",
+      "minutes_estimees": 6,
+      "consigne": "Explique la différence entre < et <= dans cette alerte.",
+      "code_initial": "alerte = stock < 4",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Proposer une quantité qui départage les deux versions."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "stock"
+    },
+    {
+      "id": "retard",
+      "version": "1.0.0",
+      "titre": "Retard",
+      "objectif": "Expliquer une borne",
+      "competences": [
+        "expliquer"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "justification",
+      "minutes_estimees": 6,
+      "consigne": "Justifie le premier jour facturé et explique le changement si on retire l’égalité.",
+      "code_initial": "retard = jours >= 8",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Montrer l’effet sur le huitième jour."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "retard"
+    },
+    {
+      "id": "remise",
+      "version": "1.0.0",
+      "titre": "Remise",
+      "objectif": "Écrire une condition",
+      "competences": [
+        "produire"
+      ],
+      "prerequis": [
+        "predire"
+      ],
+      "difficulte": "debutant",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris remise(n) qui renvoie 3 dès 6 exemplaires, sinon 0. Justifie la borne.",
+      "code_initial": "",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Respecter les deux valeurs et le cas de six exemplaires."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "remise"
+    },
+    {
+      "id": "rayon",
+      "version": "1.0.0",
+      "titre": "Rayon",
+      "objectif": "Écrire une condition",
+      "competences": [
+        "produire"
+      ],
+      "prerequis": [
+        "predire"
+      ],
+      "difficulte": "debutant",
+      "type": "fonction",
+      "minutes_estimees": 6,
+      "consigne": "Écris plein(n) qui renvoie un booléen vrai à partir de 15 livres. Explique la condition.",
+      "code_initial": "",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Renvoyer le booléen correct de part et d’autre de 15."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "rayon"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "validation-lire",
+      "titre": "Lire une expression",
+      "mode": "validation",
+      "competences": [
+        "lire"
+      ],
+      "exercices": [
+        "reliure",
+        "tarif"
+      ],
+      "criteres": [
+        "Par exercice, résultat exact sur 6 points et justification sur 4."
+      ],
+      "outillage": "Réponse individuelle sans aide ni exécution.",
+      "soumission": "Confirmer la remise finale des deux réponses.",
+      "bareme": [
+        {
+          "exercice_id": "reliure",
+          "points": 10
+        },
+        {
+          "exercice_id": "tarif",
+          "points": 10
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-lire",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "lire": [
+            "Identifier les valeurs intermédiaires et leur rôle."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [],
+        "cibles": {
+          "lire": {
+            "notion_id": "expressions",
+            "capacite": "comprehension",
+            "portee": "python"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation-predire",
+      "titre": "Prédire une condition",
+      "mode": "validation",
+      "competences": [
+        "predire"
+      ],
+      "exercices": [
+        "colis",
+        "reservation"
+      ],
+      "criteres": [
+        "Par exercice, résultat exact sur 6 points et justification sur 4."
+      ],
+      "outillage": "Réponse individuelle sans aide ni exécution.",
+      "soumission": "Confirmer la remise finale des deux réponses.",
+      "bareme": [
+        {
+          "exercice_id": "colis",
+          "points": 10
+        },
+        {
+          "exercice_id": "reservation",
+          "points": 10
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-predire",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "predire": [
+            "Prédire la branche prise et justifier la comparaison."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [
+          "lire"
+        ],
+        "cibles": {
+          "predire": {
+            "notion_id": "borne",
+            "capacite": "prediction",
+            "portee": "python"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation-expliquer",
+      "titre": "Expliquer une borne",
+      "mode": "validation",
+      "competences": [
+        "expliquer"
+      ],
+      "exercices": [
+        "stock",
+        "retard"
+      ],
+      "criteres": [
+        "Par exercice, résultat exact sur 6 points et justification sur 4."
+      ],
+      "outillage": "Réponse individuelle sans aide ni exécution.",
+      "soumission": "Confirmer la remise finale des deux réponses.",
+      "bareme": [
+        {
+          "exercice_id": "stock",
+          "points": 10
+        },
+        {
+          "exercice_id": "retard",
+          "points": 10
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-expliquer",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "expliquer": [
+            "Relier la comparaison au comportement attendu."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [
+          "lire"
+        ],
+        "cibles": {
+          "expliquer": {
+            "notion_id": "borne",
+            "capacite": "explication",
+            "portee": "python"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation-produire",
+      "titre": "Écrire une condition",
+      "mode": "validation",
+      "competences": [
+        "produire"
+      ],
+      "exercices": [
+        "remise",
+        "rayon"
+      ],
+      "criteres": [
+        "Par exercice, résultat exact sur 6 points et justification sur 4."
+      ],
+      "outillage": "Réponse individuelle sans aide ni exécution.",
+      "soumission": "Confirmer la remise finale des deux réponses.",
+      "bareme": [
+        {
+          "exercice_id": "remise",
+          "points": 10
+        },
+        {
+          "exercice_id": "rayon",
+          "points": 10
+        }
+      ],
+      "regle_validation": {
+        "id": "regle-produire",
+        "version": "1.0.0",
+        "seuils": {
+          "fragile": 80,
+          "acquise": 90,
+          "preuves_min": 2
+        },
+        "criteres_pratiques": {
+          "produire": [
+            "Produire une fonction et justifier son comportement à la limite."
+          ]
+        },
+        "autonomie": {
+          "sans_aide": true,
+          "inedit": true,
+          "contextes_distincts": true,
+          "rappel_differe": "au_moins_une_preuve"
+        },
+        "prerequis": [
+          "predire"
+        ],
+        "cibles": {
+          "produire": {
+            "notion_id": "borne",
+            "capacite": "ecriture",
+            "portee": "python"
+          }
+        }
+      }
+    }
+  ],
+  "projets": []
+}

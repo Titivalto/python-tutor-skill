@@ -27,7 +27,8 @@
       "enum": [
         "2.0.0",
         "2.1.0",
-        "2.2.0"
+        "2.2.0",
+        "3.0.0"
       ]
     },
     "catalogue_id": {
@@ -416,6 +417,22 @@
             "ordre": {
               "type": "integer",
               "minimum": 1
+            },
+            "methode": {
+              "enum": [
+                "exemple",
+                "analogie",
+                "trace",
+                "schema",
+                "texte",
+                "pas_a_pas",
+                "pratique"
+              ]
+            },
+            "confiance_avant_pct": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
             }
           }
         },
@@ -469,6 +486,51 @@
               },
               "uniqueItems": true,
               "minItems": 1
+            }
+          }
+        },
+        "points_observes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "competence_id",
+              "critere",
+              "constat"
+            ],
+            "properties": {
+              "competence_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "critere": {
+                "type": "string",
+                "minLength": 1
+              },
+              "constat": {
+                "enum": [
+                  "ecart",
+                  "reussi"
+                ]
+              },
+              "hypothese": {
+                "enum": [
+                  "inattention",
+                  "calcul",
+                  "consigne",
+                  "vocabulaire",
+                  "syntaxe",
+                  "raisonnement",
+                  "notion",
+                  "transfert",
+                  "fatigue_declaree"
+                ]
+              },
+              "fatigue_declaree": {
+                "type": "boolean"
+              }
             }
           }
         }
@@ -629,6 +691,12 @@
         "tentative_id": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "aide": {
+          "enum": [
+            "syntaxe",
+            "methode"
+          ]
         }
       },
       "allOf": [
@@ -643,12 +711,7 @@
           "then": {
             "required": [
               "tentative_id"
-            ],
-            "properties": {
-              "resultat": {
-                "const": "autonome"
-              }
-            }
+            ]
           }
         },
         {
@@ -663,6 +726,27 @@
             "required": [
               "tentative_id"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "aide"
+            ]
+          },
+          "then": {
+            "required": [
+              "tentative_id"
+            ],
+            "properties": {
+              "resultat": {
+                "enum": [
+                  "aidee",
+                  "partielle",
+                  "echec"
+                ]
+              }
+            }
           }
         }
       ]
@@ -881,6 +965,14 @@
         "passage_id": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "abordees": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
         }
       },
       "dependentRequired": {
@@ -1224,6 +1316,78 @@
                         ]
                       }
                     ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "3.0.0"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "seances": {
+            "items": {
+              "not": {
+                "required": [
+                  "abordees"
+                ]
+              }
+            }
+          },
+          "tentatives": {
+            "items": {
+              "not": {
+                "required": [
+                  "points_observes"
+                ]
+              },
+              "properties": {
+                "debut": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "methode"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "confiance_avant_pct"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "revisions": {
+            "items": {
+              "not": {
+                "required": [
+                  "aide"
+                ]
+              },
+              "if": {
+                "properties": {
+                  "origine": {
+                    "const": "indirecte"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "resultat": {
+                    "const": "autonome"
                   }
                 }
               }

@@ -29,7 +29,8 @@
           "enum": [
             "2.0.0",
             "2.1.0",
-            "2.2.0"
+            "2.2.0",
+            "3.0.0"
           ]
         },
         "catalogue_id": {
@@ -80,7 +81,10 @@
           "if": {
             "properties": {
               "schema_version": {
-                "const": "2.2.0"
+                "enum": [
+                  "2.2.0",
+                  "3.0.0"
+                ]
               }
             }
           },
@@ -138,6 +142,72 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "3.0.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "competences": {
+                "items": {
+                  "required": [
+                    "cible"
+                  ]
+                }
+              },
+              "evaluations": {
+                "items": {
+                  "properties": {
+                    "regle_validation": {
+                      "required": [
+                        "cibles"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "competences": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "cible"
+                    ]
+                  }
+                }
+              },
+              "evaluations": {
+                "items": {
+                  "properties": {
+                    "regle_validation": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "cibles"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "incident_tuteur"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -157,7 +227,8 @@
           "enum": [
             "2.0.0",
             "2.1.0",
-            "2.2.0"
+            "2.2.0",
+            "3.0.0"
           ]
         },
         "catalogue_id": {
@@ -187,7 +258,10 @@
           "if": {
             "properties": {
               "schema_version": {
-                "const": "2.2.0"
+                "enum": [
+                  "2.2.0",
+                  "3.0.0"
+                ]
               }
             }
           },
@@ -226,7 +300,10 @@
                 }
               },
               "schema_version": {
-                "const": "2.2.0"
+                "enum": [
+                  "2.2.0",
+                  "3.0.0"
+                ]
               }
             }
           },
@@ -262,6 +339,52 @@
                       ]
                     }
                   ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "3.0.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "regle_validation": {
+                    "required": [
+                      "cibles"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "regle_validation": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "cibles"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "incident_tuteur"
+                          ]
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -358,6 +481,9 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "cible": {
+          "$ref": "#/$defs/cible"
         }
       }
     },
@@ -987,6 +1113,20 @@
                 }
               },
               "minProperties": 1
+            },
+            "cibles": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/cible"
+              }
+            },
+            "incident_tuteur": {
+              "const": "neutraliser_sans_baisse"
             }
           }
         }
@@ -1108,6 +1248,37 @@
           }
         }
       ]
+    },
+    "cible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notion_id",
+        "capacite",
+        "portee"
+      ],
+      "properties": {
+        "notion_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "capacite": {
+          "enum": [
+            "comprehension",
+            "explication",
+            "prediction",
+            "modification",
+            "ecriture",
+            "debogage",
+            "architecture",
+            "optimisation"
+          ]
+        },
+        "portee": {
+          "type": "string",
+          "pattern": "^(?:python|(?:bibliotheque|projet)\\.[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*)$"
+        }
+      }
     }
   }
 }

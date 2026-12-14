@@ -1,0 +1,176 @@
+{
+  "apprenant_id": "demo",
+  "archives": [
+    {
+      "arrete_le": "2026-03-15T10:00:00Z",
+      "catalogue_id": "atelier-du-livre",
+      "catalogue_version": "1.0.0",
+      "competences": [
+        {
+          "competence_id": "lire",
+          "score_declare": "90",
+          "statut_declare": "acquise",
+          "tentatives": [
+            "essai-reliure",
+            "essai-tarif"
+          ]
+        },
+        {
+          "competence_id": "predire",
+          "score_declare": "80",
+          "statut_declare": "fragile",
+          "tentatives": [
+            "essai-colis",
+            "essai-reservation"
+          ]
+        }
+      ],
+      "consentement_code_historique": false,
+      "contrat_source": "3.0.0",
+      "empreinte_catalogue": "7ce5277b58476977658c33171b33c513ec9f34e94422c8f4bb43d260ea92250a",
+      "empreinte_ouvertures": "301e299926088b3059e26426bc9ced9ff9bd2a23ff84decbbe5cf83ca447e3e7",
+      "empreinte_source": "127b37f8a616305bd75ae154569043619d98cf5cc001739bca9cf4c8d0d9ff49",
+      "intervalles_jours": [
+        3,
+        7,
+        15,
+        30
+      ],
+      "notes": [
+        {
+          "date": "2026-03-01T10:09:00Z",
+          "evaluation_id": "validation-lire",
+          "id": "passage-lire",
+          "ordre": 9,
+          "score_declare": "95",
+          "statut_preuve": "documentee",
+          "tentatives": [
+            "essai-reliure",
+            "essai-tarif"
+          ]
+        },
+        {
+          "date": "2026-03-01T10:19:00Z",
+          "evaluation_id": "validation-predire",
+          "id": "passage-predire",
+          "ordre": 19,
+          "score_declare": "85",
+          "statut_preuve": "documentee",
+          "tentatives": [
+            "essai-colis",
+            "essai-reservation"
+          ]
+        }
+      ],
+      "rappels": [],
+      "revisions": [],
+      "seances": [
+        {
+          "abordees": [
+            "expliquer"
+          ],
+          "debut": "2026-03-02T09:00:00Z",
+          "fin": "2026-03-02T09:10:00Z",
+          "id": "lecture-guidee",
+          "statut": "terminee",
+          "tentatives": []
+        }
+      ],
+      "traces": [
+        {
+          "autonome": true,
+          "correction_vue": false,
+          "date": "2026-03-01T10:04:00Z",
+          "evaluation_id": "validation-lire",
+          "exercice_id": "reliure",
+          "exercice_version": "1.0.0",
+          "id": "essai-reliure",
+          "indices_vus": [],
+          "ordre": 4,
+          "passage_id": "passage-lire",
+          "rappel_immediat": false,
+          "remise": "finale",
+          "resultat": "reussite",
+          "score_declare": "100"
+        },
+        {
+          "autonome": true,
+          "correction_vue": false,
+          "date": "2026-03-01T10:07:00Z",
+          "evaluation_id": "validation-lire",
+          "exercice_id": "tarif",
+          "exercice_version": "1.0.0",
+          "id": "essai-tarif",
+          "indices_vus": [],
+          "ordre": 7,
+          "passage_id": "passage-lire",
+          "rappel_immediat": false,
+          "remise": "finale",
+          "resultat": "reussite",
+          "score_declare": "90"
+        },
+        {
+          "autonome": true,
+          "correction_vue": false,
+          "date": "2026-03-01T10:14:00Z",
+          "evaluation_id": "validation-predire",
+          "exercice_id": "colis",
+          "exercice_version": "1.0.0",
+          "id": "essai-colis",
+          "indices_vus": [],
+          "ordre": 14,
+          "passage_id": "passage-predire",
+          "rappel_immediat": false,
+          "remise": "finale",
+          "resultat": "reussite",
+          "score_declare": "90"
+        },
+        {
+          "autonome": true,
+          "correction_vue": false,
+          "date": "2026-03-01T10:17:00Z",
+          "evaluation_id": "validation-predire",
+          "exercice_id": "reservation",
+          "exercice_version": "1.0.0",
+          "id": "essai-reservation",
+          "indices_vus": [],
+          "ordre": 17,
+          "passage_id": "passage-predire",
+          "rappel_immediat": false,
+          "remise": "finale",
+          "resultat": "reussite",
+          "score_declare": "80"
+        }
+      ],
+      "type": "historique_non_probant"
+    }
+  ],
+  "parcours": [
+    {
+      "apprenant_id": "demo",
+      "capacites": [
+        "comprehension",
+        "explication",
+        "prediction"
+      ],
+      "catalogue_id": "atelier-du-livre",
+      "catalogue_version": "1.0.0",
+      "diagnostic": "rapide",
+      "empreinte_catalogue": "7ce5277b58476977658c33171b33c513ec9f34e94422c8f4bb43d260ea92250a",
+      "id": "parcours",
+      "objectifs": [
+        "comprendre_application"
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "type": "parcours",
+      "unites": {
+        "expliquer": 1,
+        "lire": 1,
+        "predire": 1
+      }
+    }
+  ],
+  "schema_version": "1.0.0",
+  "type": "profil"
+}

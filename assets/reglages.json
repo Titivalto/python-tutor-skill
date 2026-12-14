@@ -1,0 +1,11 @@
+{
+  "reserve_s": 60,
+  "urgence_s": 86400,
+  "bas": 2,
+  "haut": 4,
+  "observations_min": 3,
+  "seances_min": 2,
+  "fenetre": 12,
+  "ecart_confiance": 25,
+  "ecart_methodes": 15
+}

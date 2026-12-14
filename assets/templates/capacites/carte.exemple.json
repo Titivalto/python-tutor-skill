@@ -1,0 +1,148 @@
+{
+  "ancrages": [
+    {
+      "competence_id": "lire",
+      "noeud_id": "places-acceptables",
+      "source": {
+        "document": "places.py",
+        "ligne": 2,
+        "methode": "statique",
+        "revision": "497775a99a78e1f7e2c29b75e18b98b411617a026d9e4618f3eb83bd4d133416"
+      }
+    },
+    {
+      "competence_id": "predire",
+      "noeud_id": "message",
+      "source": {
+        "document": "service.py",
+        "ligne": 5,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      }
+    },
+    {
+      "competence_id": "expliquer",
+      "noeud_id": "reservation",
+      "source": {
+        "document": "service.py",
+        "ligne": 6,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      }
+    }
+  ],
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "noeuds": [
+    {
+      "id": "places",
+      "source": {
+        "document": "places.py",
+        "ligne": 1,
+        "methode": "statique",
+        "revision": "497775a99a78e1f7e2c29b75e18b98b411617a026d9e4618f3eb83bd4d133416"
+      },
+      "type": "module"
+    },
+    {
+      "id": "service",
+      "source": {
+        "document": "service.py",
+        "ligne": 1,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "type": "module"
+    },
+    {
+      "id": "places-acceptables",
+      "source": {
+        "document": "places.py",
+        "ligne": 1,
+        "methode": "statique",
+        "revision": "497775a99a78e1f7e2c29b75e18b98b411617a026d9e4618f3eb83bd4d133416"
+      },
+      "type": "fonction"
+    },
+    {
+      "id": "message",
+      "source": {
+        "document": "service.py",
+        "ligne": 4,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "type": "fonction"
+    },
+    {
+      "id": "reservation",
+      "source": {
+        "document": "service.py",
+        "ligne": 6,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "type": "fonctionnalite"
+    }
+  ],
+  "projet_id": "reservation",
+  "relations": [
+    {
+      "de": "service",
+      "nature": "importe",
+      "source": {
+        "document": "service.py",
+        "ligne": 1,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "vers": "places"
+    },
+    {
+      "de": "service",
+      "nature": "contient",
+      "source": {
+        "document": "service.py",
+        "ligne": 4,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "vers": "message"
+    },
+    {
+      "de": "places",
+      "nature": "contient",
+      "source": {
+        "document": "places.py",
+        "ligne": 1,
+        "methode": "statique",
+        "revision": "497775a99a78e1f7e2c29b75e18b98b411617a026d9e4618f3eb83bd4d133416"
+      },
+      "vers": "places-acceptables"
+    },
+    {
+      "de": "message",
+      "nature": "appelle",
+      "source": {
+        "document": "service.py",
+        "ligne": 5,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "vers": "places-acceptables"
+    },
+    {
+      "de": "reservation",
+      "nature": "depend_de",
+      "source": {
+        "document": "service.py",
+        "ligne": 6,
+        "methode": "statique",
+        "revision": "5b8575c2e49544f769e2fe508e6f9d44a6159c5bc14e385899227d7b154ac949"
+      },
+      "vers": "message"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "type": "carte"
+}

@@ -1,0 +1,242 @@
+{
+  "schema_version": "3.0.0",
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "apprenant_id": "demo",
+  "type": "suivi",
+  "conservation_code": false,
+  "seuils": {
+    "fragile": 80,
+    "acquise": 90,
+    "preuves_min": 2
+  },
+  "intervalles_jours": [
+    3,
+    7,
+    15,
+    30
+  ],
+  "competences": [
+    {
+      "competence_id": "lire",
+      "statut": "acquise",
+      "score": 90,
+      "preuves": [
+        "essai-reliure",
+        "essai-tarif"
+      ]
+    },
+    {
+      "competence_id": "predire",
+      "statut": "fragile",
+      "score": 80,
+      "preuves": [
+        "essai-colis",
+        "essai-reservation"
+      ]
+    }
+  ],
+  "tentatives": [
+    {
+      "id": "essai-reliure",
+      "exercice_id": "reliure",
+      "exercice_version": "1.0.0",
+      "debut": {
+        "date": "2026-03-01T10:02:00Z",
+        "ordre": 2
+      },
+      "date": "2026-03-01T10:04:00Z",
+      "ordre": 4,
+      "resultat": "reussite",
+      "score": 100,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "remise": "finale",
+      "evaluation_id": "validation-lire",
+      "passage_id": "passage-lire",
+      "attestation": {
+        "empreinte_contenu": "e9eefcb964c3e7e33db662bf334483267e4117df05a2fd329c3addf10e7323fd",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Identifier les valeurs intermédiaires et leur rôle.",
+          "Identifier ce qui est compté avant la multiplication."
+        ]
+      }
+    },
+    {
+      "id": "essai-tarif",
+      "exercice_id": "tarif",
+      "exercice_version": "1.0.0",
+      "debut": {
+        "date": "2026-03-01T10:05:00Z",
+        "ordre": 5
+      },
+      "date": "2026-03-01T10:07:00Z",
+      "ordre": 7,
+      "resultat": "reussite",
+      "score": 90,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "remise": "finale",
+      "evaluation_id": "validation-lire",
+      "passage_id": "passage-lire",
+      "attestation": {
+        "empreinte_contenu": "3a1931ac109d53fc570346527238fe6bb748013160fe476e30ed9190e185ada3",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Identifier les valeurs intermédiaires et leur rôle.",
+          "Indiquer le montant payé et la monnaie rendue."
+        ]
+      }
+    },
+    {
+      "id": "essai-colis",
+      "exercice_id": "colis",
+      "exercice_version": "1.0.0",
+      "debut": {
+        "date": "2026-03-01T10:12:00Z",
+        "ordre": 12
+      },
+      "date": "2026-03-01T10:14:00Z",
+      "ordre": 14,
+      "resultat": "reussite",
+      "score": 90,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "remise": "finale",
+      "evaluation_id": "validation-predire",
+      "passage_id": "passage-predire",
+      "attestation": {
+        "empreinte_contenu": "c4013ceaed6f6bf7e18041f258e90d998c1563e73ef529000524f562e00884cb",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Prédire la branche prise et justifier la comparaison.",
+          "Donner les trois montants et expliquer le cas égal."
+        ]
+      }
+    },
+    {
+      "id": "essai-reservation",
+      "exercice_id": "reservation",
+      "exercice_version": "1.0.0",
+      "debut": {
+        "date": "2026-03-01T10:15:00Z",
+        "ordre": 15
+      },
+      "date": "2026-03-01T10:17:00Z",
+      "ordre": 17,
+      "resultat": "reussite",
+      "score": 80,
+      "indices_vus": [],
+      "correction_vue": false,
+      "autonome": true,
+      "rappel_immediat": false,
+      "criteres_pratiques_respectes": true,
+      "remise": "finale",
+      "evaluation_id": "validation-predire",
+      "passage_id": "passage-predire",
+      "attestation": {
+        "empreinte_contenu": "4250e1f9ace66da8715ae8a95a4a1ba65f81288f2957597e8b176dda7a0137a1",
+        "inedit": true,
+        "autonomie_annoncee": true,
+        "contexte_verifie": true,
+        "criteres_observes": [
+          "Prédire la branche prise et justifier la comparaison.",
+          "Distinguer égalité et dépassement de capacité."
+        ]
+      }
+    }
+  ],
+  "rappels": [],
+  "revisions": [],
+  "recommandations": [],
+  "seances": [
+    {
+      "id": "lecture-guidee",
+      "mode": "cible",
+      "objectif": "Lire une condition",
+      "statut": "terminee",
+      "debut": "2026-03-02T09:00:00Z",
+      "fin": "2026-03-02T09:10:00Z",
+      "tentatives": [],
+      "abordees": [
+        "expliquer"
+      ],
+      "prochaine_action": "Justifier une comparaison sur un nouvel exemple."
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "passage-lire",
+      "evaluation_id": "validation-lire",
+      "date": "2026-03-01T10:09:00Z",
+      "ordre": 9,
+      "score": 95,
+      "tentatives": [
+        "essai-reliure",
+        "essai-tarif"
+      ],
+      "competences_demontrees": [
+        "lire"
+      ],
+      "observations": [],
+      "statut_preuve": "documentee",
+      "remise_finale": true,
+      "seuils_appliques": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "empreinte_ouverture": "c42ce463ad54233b1abf0d3d2615cfa2f78d7d24670f1b1fe3441e23747af308",
+      "soumission_finale": {
+        "date": "2026-03-01T10:08:00Z",
+        "ordre": 8
+      }
+    },
+    {
+      "id": "passage-predire",
+      "evaluation_id": "validation-predire",
+      "date": "2026-03-01T10:19:00Z",
+      "ordre": 19,
+      "score": 85,
+      "tentatives": [
+        "essai-colis",
+        "essai-reservation"
+      ],
+      "competences_demontrees": [
+        "predire"
+      ],
+      "observations": [],
+      "statut_preuve": "documentee",
+      "remise_finale": true,
+      "seuils_appliques": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "empreinte_ouverture": "7e4aaa86967eac96eee40beddb56dc5dc91024c2d8f1fd07c62d74303038fe9a",
+      "soumission_finale": {
+        "date": "2026-03-01T10:18:00Z",
+        "ordre": 18
+      }
+    }
+  ],
+  "projets": [],
+  "arrete_le": "2026-03-15T10:00:00Z",
+  "fuseau_horaire": "Europe/Paris"
+}

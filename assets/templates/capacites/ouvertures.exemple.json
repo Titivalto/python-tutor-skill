@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.0.0",
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "apprenant_id": "demo",
+  "type": "ouvertures",
+  "passages": [
+    {
+      "passage_id": "passage-lire",
+      "evaluation_id": "validation-lire",
+      "date": "2026-03-01T10:01:00Z",
+      "ordre": 1,
+      "regle_id": "regle-lire",
+      "regle_version": "1.0.0",
+      "empreinte_sujet": "2292b707cd2e5750006308d204bd5bf6cc908bbade6b1924739234684c705709",
+      "concordance_sujet": "confirmee"
+    },
+    {
+      "passage_id": "passage-predire",
+      "evaluation_id": "validation-predire",
+      "date": "2026-03-01T10:11:00Z",
+      "ordre": 11,
+      "regle_id": "regle-predire",
+      "regle_version": "1.0.0",
+      "empreinte_sujet": "65b78a84c1ebfcb9546e3a8beeab1c94005739756527f2c0fc1ec60ea3145597",
+      "concordance_sujet": "confirmee"
+    }
+  ]
+}

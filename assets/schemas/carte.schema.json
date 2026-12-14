@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Python Tutor • Carte technique sourcée",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "catalogue_id",
+    "catalogue_version",
+    "projet_id",
+    "noeuds",
+    "relations",
+    "ancrages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "type": {
+      "const": "carte"
+    },
+    "catalogue_id": {
+      "$ref": "#/$defs/id"
+    },
+    "catalogue_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 48
+    },
+    "projet_id": {
+      "$ref": "#/$defs/id"
+    },
+    "noeuds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "module",
+              "classe",
+              "fonction",
+              "fonctionnalite"
+            ]
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 2048
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "de",
+          "vers",
+          "nature",
+          "source"
+        ],
+        "properties": {
+          "de": {
+            "$ref": "#/$defs/id"
+          },
+          "vers": {
+            "$ref": "#/$defs/id"
+          },
+          "nature": {
+            "enum": [
+              "appelle",
+              "importe",
+              "contient",
+              "realise",
+              "depend_de"
+            ]
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 2048
+    },
+    "ancrages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "competence_id",
+          "noeud_id",
+          "source"
+        ],
+        "properties": {
+          "competence_id": {
+            "$ref": "#/$defs/id"
+          },
+          "noeud_id": {
+            "$ref": "#/$defs/id"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 2048
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "maxLength": 120
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "revision",
+        "ligne",
+        "methode"
+      ],
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "ligne": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "methode": {
+          "enum": [
+            "statique",
+            "execution",
+            "hypothese"
+          ]
+        }
+      }
+    }
+  }
+}

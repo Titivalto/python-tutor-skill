@@ -4,10 +4,35 @@ from decimal import Decimal
 import hashlib
 import json
 
-from contrats import prerequis_exercice
+from contrats import prerequis_exercice, texte_normalise
 
 
 VERSION = "2.2.0"
+VERSION_CIBLES = "3.0.0"
+AVEC_REGISTRE = (VERSION, VERSION_CIBLES)
+
+# La cible est déclarée avant la remise. Un type compatible reste une condition nécessaire,
+# sans dispenser le correcteur de justifier les critères observés sur un cas inédit.
+TACHES = {
+    "comprehension": {"lecture", "prediction", "justification", "logigramme", "synthese"},
+    "explication": {"justification", "logigramme", "synthese"},
+    "prediction": {"prediction", "synthese"},
+    "modification": {"modification", "a_trous", "debogage", "synthese"},
+    "ecriture": {"fonction", "probleme", "synthese"},
+    "debogage": {"debogage", "synthese"},
+    "architecture": {"logigramme", "justification", "probleme", "synthese"},
+    "optimisation": {"optimisation", "synthese"},
+}
+
+
+def type_admis(exercice, competence, pratiques):
+    cible = competence.get("cible")
+    types = TACHES[cible["capacite"]] if cible else pratiques
+    return exercice["type"] in types
+
+
+def cle_cible(cible):
+    return cible["portee"], cible["notion_id"], cible["capacite"]
 
 
 def canonique(value):
@@ -53,6 +78,23 @@ def erreurs_regle(evaluation, exercices, competences):
         return ["règle structurée du sujet absente"]
     errors = []
     targets = set(evaluation["competences"])
+    if "cibles" in rule:
+        if (set(rule["cibles"]) != targets or
+                any(competences.get(k, {}).get("cible") != cible for k, cible in rule["cibles"].items())):
+            errors.append("cibles de la règle différentes du catalogue")
+        if rule["seuils"]["fragile"] < 80 or rule["seuils"]["acquise"] < 90:
+            errors.append("seuils inférieurs aux minima de preuve par capacité")
+        for key in evaluation["exercices"]:
+            ex = exercices.get(key)
+            if not ex or ex["usage"] == "entrainement":
+                continue
+            # Une même observation générique ne justifie pas deux capacités.
+            observed = set()
+            for skill in sorted(targets.intersection(ex["competences"])):
+                criteria = {texte_normalise(c).casefold() for c in rule["criteres_pratiques"].get(skill, [])}
+                if "" in criteria or observed.intersection(criteria):
+                    errors.append("critères manquants ou indistincts entre capacités")
+                observed.update(criteria)
     if set(rule["criteres_pratiques"]) != targets or any(
         not set(competences[k]["criteres_pratiques"]) <= set(rule["criteres_pratiques"].get(k, []))
         for k in targets if k in competences

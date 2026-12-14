@@ -4,6 +4,18 @@ Copyright (c) 2026 Timothée Roger. The author initiated Python Tutor and chose 
 
 The anonymized benchmark cases describe fictional learners. The small datasets, projects, corrections and program mutations are teaching and testing fixtures. They do not originate from student submissions. The 34 historical prompts and their criteria come from the independent audit conducted for this project. Eight additional scenarios exercise separate requests. The downloadable skill contains no historical private report, local backup, personal conversation or student record.
 
+## Phase 4 development snapshot
+
+This isolated development branch starts at `6e45f450639636e0a2797b5b0393e01e246bc6e4`. Codex assisted with reversible learning preferences, review scheduling, project comparisons, test fixtures and fictional tutoring trials. Neither learner records nor third-party project sources are bundled. The optional [FSRS experiment](evals/personnalisation.md) loads the separately obtained official [fsrs 6.3.4 package](https://pypi.org/project/fsrs/6.3.4/) only for a synthetic comparison. The package and its source code are not redistributed. The tutoring runtime does not import it. No human learning effect was measured.
+
+## Phase 3 development snapshot
+
+The local development branch starts at `44fa9c329252a5dabe96fb448d22bea4467ebc52`. Codex assisted with the instructional rules, deterministic checks, visual examples and fictional dialogue trials. The synthetic reservation modules remain unchanged. The comparison checks their contents before running temporary copies. No transcript, user recording or private project is bundled. The conversation protocol describes how to repeat the checks. No independent human study has been conducted as part of this phase.
+
+## Phase 2 development snapshot
+
+The draft builds on the 1.2.2 release and its subsequent documentation, sponsorship and CI update. Codex assisted with the changes and synthetic fixtures. The historical reader uses the original Python Tutor 1.1.0 file `assets/schemas/suivi.schema.json`, preserved as `assets/schemas/suivi-1.0.0.schema.json` (SHA-256 `2bfbff0af301eee89e6db609ab63a8cb33f911ad4bde83d363f37102de06a79e`). The capacity examples are fictional. The map cites the existing public reservation fixture in `evals/benchmark/projet`. No learner text, source from a private project or personal profile is part of the new examples.
+
 ## Projects consulted for comparison
 
 | Project at the revision examined | Notice in the source |

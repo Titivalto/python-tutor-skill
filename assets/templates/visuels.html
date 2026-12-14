@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Lire un programme · Six supports pédagogiques</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f4ed;color:#17384b;max-width:1060px;
+font:17px/1.5 system-ui,sans-serif;padding:clamp(14px,4vw,36px)}header{border-top:5px solid #137262}
+h1,h2{text-wrap:balance;line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(28px,5vw,45px);margin:.55em 0 .25em}
+h2{font-size:23px;margin:.25em 0 .6em}p{margin:.65em 0}main{display:grid;grid-template-columns:
+repeat(auto-fit,minmax(min(100%,395px),1fr));gap:16px;margin-block:22px}
+section{padding:clamp(15px,3vw,26px);background:white;border:1px solid #d5dad9;border-radius:12px;
+break-inside:avoid;min-width:0}section:target{outline:3px solid #14715d}
+a{color:#106757;text-underline-offset:3px;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+small{font-size:14px;color:#22645d;font-weight:700}code{font:0.94em/1.4 ui-monospace,monospace;
+overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #b1c9c6;padding:.32em}th{background:#e8f4ef}
+th:first-child,td:first-child{text-align:left}svg{display:block;width:100%;max-width:500px;margin:auto}
+text{font:17px system-ui,sans-serif;fill:currentColor;text-anchor:middle}rect,polygon{fill:#e2f2ef;
+stroke:#14715d;stroke-width:1.5}path,line{stroke:currentColor;fill:none;stroke-width:2}
+.alt{font-size:16px;color:#3d5865;margin-top:1em}.etape{margin:.4em 0;padding:.4em .6em;
+border-left:4px solid #177668;background:#eef7f4}footer{font-size:14px;color:#3d5865}
+@media print{body{padding:0;font-size:12pt}nav{display:none}main{display:block}section{margin:10pt 0}}
+</style>
+<header>
+<h1>Lire un programme</h1>
+<p>Six situations fictives, à parcourir selon la question du moment. Chaque dessin est accompagné d’une explication en mots.</p>
+<nav aria-label="Aller au support">
+<a href="#valeur">Valeurs</a><a href="#choix">Choix</a><a href="#memoire">Mémoire</a>
+<a href="#borne">Borne</a><a href="#parcours">Parcours</a><a href="#appels">Appels</a></nav>
+</header>
+<main>
+<section id="valeur"><small>01 · TABLEAU DE TRACE</small><h2>Où sont passés les quatre euros ?</h2>
+<p>À chaque livre, le prix s’ajoute à la somme précédente. Montants en euros.</p>
+<table aria-label="Évolution du total en euros"><thead><tr><th>Livre</th><th>Avant</th><th>Prix</th><th>Après</th></tr></thead>
+<tbody><tr><td>Roman</td><td>0</td><td>4</td><td>4</td></tr><tr><td>Guide</td><td>4</td><td>6</td><td>10</td></tr>
+<tr><td>Atlas</td><td>10</td><td>3</td><td>13</td></tr></tbody></table>
+<p class="alt">Le total part de zéro. Les 4 € du roman sont inclus dans les 10 € obtenus après le guide, puis dans les 13 € après l’atlas.</p></section>
+
+<section id="choix"><small>02 · LOGIGRAMME</small><h2>Faut-il réapprovisionner ?</h2>
+<svg viewBox="0 0 360 172" role="img" aria-label="Le stock est testé. À quatre exemplaires ou moins, le programme signale le besoin de commander.">
+<polygon points="180,3 260,47 180,91 100,47"/><text x="180" y="53">stock ≤ 4 ?</text>
+<path d="M100 47 H66 V114 m-6 -8 l6 8 6 -8 M260 47 H294 V114 m-6 -8 l6 8 6 -8"/>
+<text x="38" y="83">Oui</text><text x="322" y="83">Non</text>
+<rect x="3" y="118" width="130" height="45" rx="8"/><rect x="227" y="118" width="130" height="45" rx="8"/>
+<text x="68" y="146">Commander</text><text x="292" y="146">Attendre</text></svg>
+<p class="alt">Avec quatre livres en rayon, la réponse au test est oui. Le symbole ≤ inclut la borne.</p></section>
+
+<section id="memoire"><small>03 · MÉMOIRE SIMPLIFIÉE</small><h2>Deux noms, combien de listes ?</h2>
+<p><code>archive = panier</code> donne un autre nom au même objet.</p>
+<svg viewBox="0 0 360 118" role="img" aria-label="Les noms panier et archive pointent vers une même liste de deux titres.">
+<rect x="2" y="5" width="99" height="39" rx="7"/><text x="51" y="30">panier</text>
+<rect x="2" y="73" width="99" height="39" rx="7"/><text x="51" y="98">archive</text>
+<path d="M101 25 L164 49 m-5 -9 l5 9 -10 3 M101 92 L164 69 m-10 -3 l10 3 -5 9"/>
+<rect x="168" y="30" width="189" height="58" rx="8"/><text x="262" y="65">["Roman", "Atlas"]</text></svg>
+<p class="alt">Après un ajout à la liste par le nom panier, les deux noms donnent accès au contenu modifié. Aucune adresse mémoire réelle n’est représentée.</p></section>
+
+<section id="borne"><small>04 · DROITE GRADUÉE</small><h2>La salle est-elle pleine ?</h2>
+<p>Les réservations passent le test si le total des places reste inférieur ou égal à 10.</p>
+<svg viewBox="0 0 360 108" role="img" aria-label="8, 9 et 10 sont acceptés par la comparaison. 11 et 12 la dépassent.">
+<line x1="20" x2="340" y1="53" y2="53"/>
+<path d="M20 53 H180" style="stroke:#14715d;stroke-width:6"/>
+<g fill="#14715d"><circle cx="20" cy="53" r="8"/><circle cx="100" cy="53" r="8"/><circle cx="180" cy="53" r="8"/></g>
+<g fill="white" stroke="#17384b" stroke-width="2"><circle cx="260" cy="53" r="7"/><circle cx="340" cy="53" r="7"/></g>
+<text x="100" y="23">Inclus</text><text x="297" y="23">Exclus</text>
+<text x="20" y="90">8</text><text x="100" y="90">9</text><text x="180" y="90">10</text>
+<text x="260" y="90">11</text><text x="340" y="90">12</text></svg>
+<p class="alt">Pour huit places prises et deux demandées, 8 + 2 = 10. Le point plein indique que l’égalité est acceptée. Une vraie demande de place suppose ici une quantité positive.</p></section>
+
+<section id="parcours"><small>05 · ALGORITHME</small><h2>Quand s’arrête le rangement ?</h2>
+<p>Tant qu’il reste des livres, on en range un.</p>
+<div class="etape">Départ · 0 rangé + 2 à ranger = 2</div>
+<div class="etape">Tour 1 · 1 rangé + 1 à ranger = 2</div>
+<div class="etape">Tour 2 · 2 rangés + 0 à ranger = 2</div>
+<p class="alt">Le nombre de livres à ranger diminue d’une unité à chaque tour. À zéro, le test avant le tour suivant échoue. Le nombre total de livres reste constant.</p></section>
+
+<section id="appels"><small>06 · ARCHITECTURE</small><h2>D’où vient le message ?</h2>
+<svg viewBox="0 0 360 182" role="img" aria-label="Le service appelle le calcul des places avec huit et deux. Le retour de deux entraîne le choix du message de confirmation.">
+<rect x="4" y="3" width="352" height="42" rx="9"/><text x="180" y="30">service.py · choisit le message</text>
+<path d="M66 45 V132 m-6 -8 l6 8 6 -8 M291 137 V50 m-6 8 l6 -8 6 8"/>
+<text x="118" y="84">Appel</text><text x="118" y="106">(8, 2)</text>
+<text x="239" y="84">Retour</text><text x="239" y="106">2</text>
+<rect x="4" y="137" width="352" height="42" rx="9"/><text x="180" y="164">places.py · calcule la quantité</text></svg>
+<p class="alt">La quantité renvoyée vaut 2. Comme elle est non nulle, le service renvoie « confirmée ». Les deux fonctions seules n’affichent rien à l’écran.</p></section>
+</main>
+<footer>Schémas pédagogiques et traces manuelles · Édition 1. Les cartes 4 et 6 suivent le code fictif
+de <code>evals/benchmark/projet</code>, <code>places.py</code> lignes 1–4 et <code>service.py</code> lignes 4–6.
+Les autres exemples sont autonomes.</footer>
+</html>

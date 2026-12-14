@@ -8,8 +8,11 @@ from fractions import Fraction
 import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from contrats import MODES_PREUVE, confidentialite, empreinte, prerequis_exercice
-from regles import VERSION, criteres_requis, empreinte_document, empreinte_ouverture, erreurs_regle, sujet_public
+from contrats import MODES_PREUVE, confidentialite, contenu_pedagogique, empreinte, prerequis_exercice, texte_normalise
+from durees import conjointes, duree, reserver
+from observations import difficultes
+from regles import (AVEC_REGISTRE, VERSION_CIBLES, criteres_requis, empreinte_document,
+                    empreinte_ouverture, erreurs_regle, sujet_public, type_admis)
 
 
 @dataclass(frozen=True, order=True)
@@ -37,37 +40,41 @@ def position(event):
     return instant(event["date"]), event["ordre"]
 
 
-def temps_minimal(tentatives, champ):
+def fenetres_mesurees(tentatives, champ):
     """Minimum commun compatible avec des mesures partielles sur des créneaux chevauchants."""
     def secondes(event):
         t = instant(event["date"])
         delta = t.seconde_utc - datetime(1970, 1, 1, tzinfo=timezone.utc)
         return delta // timedelta(seconds=1) + Fraction(t.fraction)
 
-    reserves = []
-    fenetres = sorted((secondes(t), secondes(t["debut"]), t.get(champ, 0)) for t in tentatives)
-    for fin, debut, duree in fenetres:
-        recouvert = sum(max(0, min(b, fin) - max(a, debut)) for a, b in reserves)
-        reste = duree - recouvert
-        if reste <= 0:
-            continue
-        # Reserve the still-needed time as late as possible; later windows can share it.
-        droite = fin
-        ajouts = []
-        for a, b in reversed(reserves):
-            if b <= debut or droite <= debut or reste <= 0:
-                break
-            if a >= droite:
-                continue
-            n = min(reste, max(0, droite - max(b, debut)))
-            if n:
-                ajouts.append((droite - n, droite))
-                reste -= n
-            droite = min(droite, a)
-        if reste > 0:
-            ajouts.append((droite - reste, droite))
-        reserves = sorted(reserves + ajouts)
-    return sum(b - a for a, b in reserves)
+    def minimum(t):
+        # Une mesure active borne aussi le temps écoulé de CET essai.
+        # Ne rien inscrire dans le journal lorsqu’un champ manque.
+        borne = t.get(champ, 0)
+        if champ == "temps_ecoule_s":
+            borne = max(borne, t.get("temps_actif_s", 0))
+        # Un entier JSON peut être lu comme Decimal (240.0, 24e1).
+        return Fraction(borne)
+
+    return [(secondes(t), secondes(t["debut"]), minimum(t)) for t in tentatives if minimum(t)]
+
+
+def temps_minimal(tentatives, champ):
+    """Minimum d'une mesure isolée sur les créneaux déclarés."""
+    return duree(reserver(fenetres_mesurees(tentatives, champ)))
+
+
+def note_ponderee(copies, bareme):
+    """Barème public, pourcentages exacts, demi-centième vers le haut."""
+    poids = {i: Fraction(str(bareme[i])) for i in copies}
+    points = sum(Fraction(str(t["score"])) * poids[i] for i, t in copies.items())
+    centiemes = points * 100 / sum(poids.values())
+    arrondi = (2 * centiemes.numerator + centiemes.denominator) // (2 * centiemes.denominator)
+    return Fraction(arrondi, 100)
+
+
+def afficher_note(note):
+    return f"{int(note * 100) // 100}.{int(note * 100) % 100:02d}"
 
 
 class Suivi:
@@ -82,10 +89,24 @@ class Suivi:
         self.ts = verification.indexer(data["tentatives"], "id", "tentatives")
         self.states = verification.indexer(data["competences"], "competence_id", "états de compétence")
         self.results = verification.indexer(data["evaluations"], "id", "résultats d'évaluation")
-        self.digests = {k: empreinte(v) for k, v in self.ex.items()}
+        historique = data["schema_version"] != VERSION_CIBLES
+        self.digests = {k: empreinte(v, historique=historique) for k, v in self.ex.items()}
+        self.contenus = ({k: contenu_pedagogique(v) for k, v in self.ex.items()}
+                         if data["schema_version"] == VERSION_CIBLES else self.digests)
         self.by_content = defaultdict(list)
+        self.contextes_vus = defaultdict(list)
+        self.aides = {t["id"] for t in self.ts.values() if t["indices_vus"] or t["correction_vue"]}
+        if data["schema_version"] == VERSION_CIBLES:
+            # L'aide peut être signalée dans la révision sans indice numéroté.
+            self.aides.update(r["tentative_id"] for r in data["revisions"] if "tentative_id" in r
+                              and ("aide" in r or r["resultat"] == "aidee"))
+        self.expositions = defaultdict(list)
         self.starts = {}
         self.decisions = defaultdict(list)
+        self.validations = []
+        self.ecartees = set()
+        self.rectification = None
+        self.difficultes = []
         self.documented = set()
         self.invalid_attempts = set()
         self.regles = {}
@@ -115,6 +136,14 @@ class Suivi:
         self.objectives_check()
         self.reviews()
         self.projets()
+        # Ne jamais se servir d’une rectification pour rendre acceptable un original invalide.
+        observations = any("points_observes" in t for t in self.ts.values())
+        if not self.errors and observations:
+            self.difficultes = difficultes(self)
+        if not self.errors:
+            self.rectifier((self.v.registre_ouvertures or {}).get("rectificatifs", []))
+        if not self.errors and observations and self.ecartees:
+            self.difficultes = difficultes(self)
 
     def events(self):
         timeline = []
@@ -127,7 +156,9 @@ class Suivi:
                 self.errors.append(f"{key} : ordre de début et de fin incohérent")
             ex = self.v.exercice_version(t["exercice_id"], t["exercice_version"], key)
             if ex:
-                self.by_content[self.digests[ex["id"]]].append(t)
+                self.by_content[self.contenus[ex["id"]]].append(t)
+                if ex.get("contexte_id"):
+                    self.contextes_vus[ex["contexte_id"]].append((start, ex["id"]))
                 if "attestation" in t and t["attestation"]["empreinte_contenu"] != self.digests[ex["id"]]:
                     self.errors.append(f"{key} : empreinte de contenu différente")
                 allowed = {x["id"] for x in ex.get("tests_publics", [])}
@@ -179,12 +210,26 @@ class Suivi:
         if registre and registre["apprenant_id"] != self.data["apprenant_id"]:
             self.errors.append("Registre d'ouverture : apprenant incompatible")
             return
+        for key, opening in self.v.ouvertures.items():
+            repere = position(opening)
+            if repere[0] > self.cutoff:
+                continue  # Le registre peut couvrir une période plus large que l'instantané.
+            if not self.ancrage_valide(opening, {self.starts.get(key)}):
+                self.errors.append(f"{key} : ordre d’ouverture incohérent")
+            if key in self.starts and repere > self.starts[key]:
+                self.errors.append(f"{key} : ouverture incompatible avec le début du passage")
+            for ex in self.evals[opening["evaluation_id"]]["exercices"]:
+                self.expositions[self.contenus[ex]].append((repere, key))
+        for t in self.ts.values():
+            ouverture = self.v.ouvertures.get(t.get("passage_id"))
+            if ouverture and t["evaluation_id"] != ouverture["evaluation_id"]:
+                self.errors.append(f"{t['id']} : évaluation différente du reçu")
         for key, r in self.results.items():
             if r["statut_preuve"] != "documentee":
                 continue
             ev = self.evals.get(r["evaluation_id"])
             opening = self.v.ouvertures.get(key)
-            if not (self.data["schema_version"] == self.v.catalogue["schema_version"] == VERSION and
+            if not (self.data["schema_version"] in AVEC_REGISTRE and
                     registre and ev and opening and key in self.starts):
                 if r["competences_demontrees"]:
                     self.errors.append(f"{key} : ouverture indépendante manquante, déblocage suspendu")
@@ -229,6 +274,9 @@ class Suivi:
         for verdict in state.get("validations_anterieures", []):
             if t["id"] in verdict["preuves"]:
                 return verdict["seuils_appliques"]
+        # Une copie non retenue dans une série ne dépend pas d'un seuil choisi ultérieurement.
+        if t["id"] not in state.get("preuves", ()) and t.get("passage_id") in self.regles:
+            return self.regles[t["passage_id"]]["seuils"]
         return state.get("seuils_appliques", self.data["seuils"])
 
     def seuil_effectif(self, t, skill, limits, field):
@@ -236,15 +284,49 @@ class Suivi:
         public = rule.get("seuils_par_competence", {}).get(skill, rule["seuils"])
         return max(limits[field], rule["seuils"][field], public[field])
 
+    def inedit(self, t):
+        """Une délivrance antérieure du même contenu suffit, même sans copie."""
+        contenu = self.contenus[t["exercice_id"]]
+        debut = position(t["debut"])
+        pid = t.get("passage_id")
+        return (not any(autre != pid and moment <= debut for moment, autre in self.expositions[contenu])
+                and not any(x["id"] != t["id"] and position(x["debut"]) < debut
+                            for x in self.by_content[contenu]))
+
+    def aide_deja_vue(self, t):
+        debut = position(t["debut"])
+        return any(x["id"] in self.aides and position(x) < debut
+                   for x in self.by_content[self.contenus[t["exercice_id"]]])
+
+    def autonome(self, t, *, exercice_complet=True):
+        """La fenêtre sans aide se ferme à la remise collective, sinon à la remise de la tâche."""
+        if not t["autonome"] or t["id"] in self.aides:
+            return False
+        if exercice_complet and self.data["schema_version"] == VERSION_CIBLES and self.aide_deja_vue(t):
+            return False
+        resultat = self.results.get(t.get("passage_id"), {})
+        # Les contrats historiques clôturaient chaque copie séparément. Leurs
+        # mentions ne sont jamais validantes lors d'une migration vers 3.0.
+        remise = (position(resultat.get("soumission_finale", t))
+                  if self.data["schema_version"] == VERSION_CIBLES else position(t))
+        debut = position(t["debut"])
+        for autre in self.by_content[self.contenus[t["exercice_id"]]]:
+            if autre["id"] in self.aides and (
+                    position(autre["debut"]) <= remise and position(autre) >= debut):
+                return False
+        return True
+
     def admissible(self, t, skill, limits=None):
         ex = self.ex.get(t["exercice_id"])
         ev = self.evals.get(t.get("evaluation_id"))
         r = self.results.get(t.get("passage_id"))
         att = t.get("attestation", {})
-        if not (ex and ev and r and skill in ex["competences"] and skill in ev["competences"] and
+        if t['id'] in self.ecartees:
+            return False
+        if not (ex and ev and r and skill in self.comps and skill in ex["competences"] and skill in ev["competences"] and
                 ex["id"] in ev["exercices"] and r["evaluation_id"] == ev["id"] and
                 ev["mode"] in MODES_PREUVE and t["id"] not in self.invalid_attempts and
-                ex["usage"] != "entrainement" and ex["type"] in self.pratiques and
+                ex["usage"] != "entrainement" and type_admis(ex, self.comps[skill], self.pratiques) and
                 t["id"] in r["tentatives"] and r["id"] in self.documented and
                 t["remise"] == "finale" and t["resultat"] == "reussite" and t["autonome"] and
                 not t["indices_vus"] and not t["correction_vue"] and t.get("criteres_pratiques_respectes") and
@@ -259,14 +341,7 @@ class Suivi:
         limits = limits or self.competence_limits(t, skill)
         if t["score"] < self.seuil_effectif(t, skill, limits, "fragile") or self.missing_prerequisites(t):
             return False
-        for other in self.by_content[self.digests[ex["id"]]]:
-            if other["id"] == t["id"]:
-                continue
-            if position(other["debut"]) < position(t["debut"]):
-                return False
-            if (other["indices_vus"] or other["correction_vue"]) and position(other) <= position(t):
-                return False
-        return True
+        return self.inedit(t) and self.autonome(t)
 
     def results_check(self):
         for key, r in self.results.items():
@@ -287,7 +362,7 @@ class Suivi:
                     any(t["remise"] != "finale" or "score" not in t for t in attempts)):
                 self.errors.append(f"{key} : remise finale documentée incomplète")
                 continue
-            if self.data["schema_version"] == VERSION:
+            if self.data["schema_version"] in AVEC_REGISTRE:
                 final = r.get("soumission_finale")
                 last = max(position(t) for t in attempts)
                 if (not final or not last <= position(final) <= position(r) or
@@ -302,12 +377,7 @@ class Suivi:
             if set(weights) != set(by_ex):
                 self.errors.append(f"{key} : barème incompatible")
                 continue
-            # Use the exact JSON numbers, including integral decimal and exponent forms.
-            weights = {i: Fraction(str(w)) for i, w in weights.items()}
-            earned = sum(Fraction(str(t["score"])) * weights[i] for i, t in by_ex.items())
-            hundredths = earned * 100 / sum(weights.values())
-            rounded = (2 * hundredths.numerator + hundredths.denominator) // (2 * hundredths.denominator)
-            if Fraction(rounded, 100) != Fraction(str(r["score"])):
+            if note_ponderee(by_ex, weights) != Fraction(str(r["score"])):
                 self.errors.append(f"{key} : note incompatible avec les tentatives et le barème")
             limits = r["seuils_appliques"]
             if limits["fragile"] >= limits["acquise"]:
@@ -339,7 +409,12 @@ class Suivi:
             if not self.v.lien(skill, self.comps, "état de compétence") or state["statut"] == "non_acquise":
                 continue
             previous = None
+            used = set()
             for verdict in [*state.get("validations_anterieures", []), state]:
+                if self.data["schema_version"] == VERSION_CIBLES and used.intersection(verdict["preuves"]):
+                    self.errors.append(f"{skill} : preuve réutilisée dans des validations successives")
+                    continue
+                used.update(verdict["preuves"])
                 limits = verdict.get("seuils_appliques", thresholds)
                 attempts = [self.v.lien(k, self.ts, skill) for k in verdict["preuves"]]
                 if not attempts or any(not t or t.get("passage_id") not in self.documented for t in attempts):
@@ -356,6 +431,7 @@ class Suivi:
         for when, skill, verdict, limits, attempts in sorted(candidates, key=lambda x: x[0]):
             if self.valid_verdict(skill, verdict, limits, attempts):
                 self.decisions[skill].append(when)
+                self.validations.append((when, skill, verdict, limits, attempts))
         for t in self.ts.values():
             if "evaluation_id" in t:
                 for parent in sorted(self.missing_prerequisites(t)):
@@ -372,9 +448,12 @@ class Suivi:
                 self.errors.append(f"{skill} : preuve non admissible {t['id']}")
                 return False
         minimum = max(self.seuil_effectif(t, skill, limits, "preuves_min") for t in attempts)
-        contents = {self.digests[t["exercice_id"]] for t in attempts}
+        contents = {self.contenus[t["exercice_id"]] for t in attempts}
         contexts = {self.ex[t["exercice_id"]]["contexte_id"] for t in attempts}
-        if (len(attempts) < minimum or len(contents) != len(attempts) or
+        toutes_differees = self.data["schema_version"] == VERSION_CIBLES and any(
+            self.regles[t["passage_id"]]["autonomie"]["rappel_differe"] == "chaque_preuve" for t in attempts)
+        if (toutes_differees and any(t["rappel_immediat"] for t in attempts) or
+                len(attempts) < minimum or len(contents) != len(attempts) or
                 len(contexts) != len(attempts) or all(t["rappel_immediat"] for t in attempts)):
             self.errors.append(f"{skill} : preuves distinctes autonomes insuffisantes")
             return False
@@ -384,6 +463,53 @@ class Suivi:
             self.errors.append(f"{skill} : score ou statut incompatible avec les preuves")
             return False
         return True
+
+    def revision_distincte(self, t, skill):
+        """Une pratique ciblée n'exige pas de reçu d'épreuve. Respecter toute réserve explicite."""
+        att = t.get("attestation", {})
+        if any(att.get(champ) is False for champ in ("inedit", "contexte_verifie", "autonomie_annoncee")):
+            return False
+        contexte = self.ex[t["exercice_id"]].get("contexte_id")
+        if not contexte:
+            return False
+        debut = position(t["debut"])
+        return (t.get("rappel_immediat") is False and self.inedit(t) and not self.aide_deja_vue(t)
+                and not any(date < debut and skill in self.ex[ex]["competences"]
+                            for date, ex in self.contextes_vus[contexte]))
+
+    def revisions_datees(self, skill, evenements):
+        """Même recul local pour contrôler l'import et reconstruire le calendrier."""
+        validation = max(self.decisions[skill])
+        base = self.day(validation[0])
+        for t, r in sorted(evenements, key=lambda paire: position(paire[0])):
+            debut = position(t["debut"])
+            if debut <= validation:
+                continue
+            jour = self.day(position(t)[0])
+            resultat = r["resultat"]
+            if t["resultat"] == "echec" and len(self.v.objectifs_admis(self.ex.get(t["exercice_id"], {"competences": []}))) == 1:
+                resultat = "echec"
+            if resultat == "autonome" and (self.day(debut[0]) <= base or not self.revision_distincte(t, skill)):
+                resultat = "immediat_ou_inconnu"
+            else:
+                base = jour
+            yield t, r, jour, resultat
+
+    def critere_attribuable(self, t, ex, skill):
+        cibles = self.v.objectifs_admis(ex)
+        if skill not in cibles:
+            return False
+        if len(cibles) == 1:
+            return True
+        # Une synthèse ne multiplie pas une observation commune en plusieurs réussites.
+        requis = set(self.comps[skill]["criteres_pratiques"])
+        autres = {texte_normalise(c).casefold() for k in cibles - {skill}
+                  for c in self.comps[k]["criteres_pratiques"]}
+        attestes = set(t.get("attestation", {}).get("criteres_observes", ()))
+        observations = {p["critere"] for p in t.get("points_observes", ())
+                        if p["competence_id"] == skill and p["constat"] == "reussi"}
+        return (bool(requis) and requis <= (attestes | observations) and
+                all(texte_normalise(c).casefold() not in autres for c in requis))
 
     def reviews(self):
         intervals = self.data["intervalles_jours"]
@@ -395,6 +521,7 @@ class Suivi:
         bases = defaultdict(set)
         reprises = defaultdict(list)
         resultats_par_tentative = {}
+        traces = defaultdict(list)
         for item in self.data["revisions"]:
             before = len(self.errors)
             skill, day = item["competence_id"], date.fromisoformat(item["date"])
@@ -404,25 +531,48 @@ class Suivi:
             if "tentative_id" in item:
                 t = self.v.lien(item["tentative_id"], self.ts, "révision")
                 if t:
+                    traces[skill].append((t, item))
                     pair = (skill, t["id"])
+                    if self.data["schema_version"] == VERSION_CIBLES:
+                        if pair in resultats_par_tentative:
+                            self.errors.append(f"{skill} : révision répétée sur la même tentative")
+                        if t["remise"] != "finale" or ("passage_id" in t and t["passage_id"] not in self.documented):
+                            self.errors.append(f"{skill} : révision sans remise exploitable")
+                        if ("aide" in item or item["resultat"] == "aidee") and t["autonome"]:
+                            self.errors.append(f"{skill} : aide incompatible avec une tentative autonome")
+                        if t["resultat"] not in {"reussite", "echec"}:
+                            self.errors.append(f"{skill} : résultat de révision indéterminé")
+                        if item["resultat"] == "autonome" and not t.get("criteres_pratiques_respectes"):
+                            self.errors.append(f"{skill} : critères non constatés")
+                        if item["resultat"] == "echec" and t["resultat"] == "reussite":
+                            self.errors.append(f"{skill} : échec contredit par la remise")
                     precedente = resultats_par_tentative.setdefault(pair, item["resultat"])
                     if precedente != item["resultat"]:
                         self.errors.append(f"{skill} : résultats de révision contradictoires pour la même tentative")
                     ex = self.ex.get(t["exercice_id"], {})
                     if skill not in ex.get("competences", []) or self.day(position(t)[0]) != day:
                         self.errors.append(f"{skill} : tentative de révision incompatible")
+                    if self.data["schema_version"] == VERSION_CIBLES and (
+                            skill not in self.v.objectifs_admis(ex) or
+                            ("evaluation_id" in t and skill not in self.evals.get(t["evaluation_id"], {}).get("competences", []))):
+                        self.errors.append(f"{skill} : capacité non observable sur ce travail")
                     if item["resultat"] == "autonome":
                         indirect = item["origine"] == "indirecte"
-                        if (not t["autonome"] or t["indices_vus"] or t["correction_vue"] or
+                        ecart = any(p["competence_id"] == skill and p["constat"] == "ecart"
+                                    for p in t.get("points_observes", ()))
+                        if (not ex or not self.autonome(t, exercice_complet=False) or ecart or
+                                (self.data["schema_version"] == VERSION_CIBLES and
+                                 not self.critere_attribuable(t, ex, skill)) or
                                 t["id"] in self.invalid_attempts or t["remise"] != "finale" or
                                 t["resultat"] != "reussite" or t.get("criteres_pratiques_respectes") is False or
-                                (indirect and (ex.get("type") not in self.pratiques or
+                                (indirect and (skill not in self.comps or not type_admis(ex, self.comps[skill], self.pratiques) or
                                                not t.get("criteres_pratiques_respectes"))) or
                                 not any(d < position(t["debut"]) for d in self.decisions[skill])):
                             self.errors.append(f"{skill} : réactivation autonome non étayée")
                         if t["id"] in credited[skill]:
                             self.errors.append(f"{skill} : tentative de révision déjà créditée")
-                        if len(self.errors) == before:
+                        if len(self.errors) == before and (self.data["schema_version"] != VERSION_CIBLES or
+                                                           t.get("rappel_immediat") is False):
                             credited[skill][t["id"]] = day
             elif item["resultat"] == "autonome":
                 self.errors.append(f"{skill} : réactivation autonome sans tentative")
@@ -442,6 +592,10 @@ class Suivi:
             if base > today or base < self.day(min(decisions)[0]) or base not in bases[skill]:
                 self.errors.append(f"{skill} : date de base du rappel incohérente")
             validation = self.day(max(decisions)[0])
+            if self.data["schema_version"] == VERSION_CIBLES:
+                eligibles = {t["id"] for t, _, _, etat in self.revisions_datees(skill, traces[skill])
+                             if etat == "autonome"}
+                credited[skill] = {i: d for i, d in credited[skill].items() if i in eligibles}
             dates = [d for d in credited[skill].values() if d >= validation]
             recente = max([validation, *dates, *([date.fromisoformat(last_use)] if last_use else [])])
             if base < recente:
@@ -449,7 +603,11 @@ class Suivi:
             # An unsuccessful or partial review may shorten the interval; the existing
             # journal does not distinguish every strategy used with assistance.
             limite = max((d for d, resultat in reprises[skill] if resultat != "autonome"), default=date.min)
-            succes = sum(d > limite for d in dates)
+            if self.data["schema_version"] == VERSION_CIBLES:
+                # Ne pas exiger deux paliers pour des observations le même jour local.
+                succes = len({d for d in dates if d > max(limite, validation)})
+            else:
+                succes = sum(d > limite for d in dates)
             if recall["palier"] < min(succes, len(intervals) - 1):
                 self.errors.append(f"{skill} : palier sans avancement après révision autonome")
             if recall["palier"] > sum(d <= base for d in credited[skill].values()):
@@ -489,6 +647,7 @@ class Suivi:
                     self.v.lien(session[field], self.v.index[section], key)
             if "exercice_id" in session:
                 self.v.exercice_version(session["exercice_id"], session["exercice_version"], key)
+            self.v.liens(session.get("abordees", []), "competences", key)
             linked = []
             for tid in session["tentatives"]:
                 t = self.v.lien(tid, self.ts, key)
@@ -496,9 +655,19 @@ class Suivi:
                     self.errors.append(f"{key} : tentative hors du créneau")
                 if t is not None:
                     linked.append(t)
+            mesures = {}
             for champ in ("temps_actif_s", "temps_ecoule_s"):
-                if champ in session and temps_minimal(linked, champ) > session[champ]:
-                    self.errors.append(f"{key} : {champ} de séance insuffisant pour les tentatives liées")
+                if champ in session:
+                    mesures[champ] = fenetres_mesurees(linked, champ)
+                    if duree(reserver(mesures[champ])) > session[champ]:
+                        self.errors.append(f"{key} : {champ} de séance insuffisant pour les tentatives liées")
+            if len(mesures) == 2 and not self.errors:
+                ok = conjointes(mesures["temps_actif_s"], mesures["temps_ecoule_s"],
+                                session["temps_actif_s"], session["temps_ecoule_s"])
+                if ok is None:
+                    self.errors.append(f"{key} : chevauchements trop complexes pour conclure")
+                elif not ok:
+                    self.errors.append(f"{key} : temps actif et écoulé incompatibles sur ces créneaux")
             if "statut_evaluation" in session:
                 self.etat_passage(session, linked, end)
 
@@ -537,3 +706,141 @@ class Suivi:
                 self.errors.append("Résultat de projet postérieur à l'arrêté")
             if project and any(not any(self.day(d[0]) <= day for d in self.decisions[skill]) for skill in project["competences"]):
                 self.errors.append(f"{project['id']} : compétences du projet non établies")
+
+    def rectifier(self, avis):
+        """Projection révocable sur les originaux, jamais une réécriture du relevé."""
+        if not avis:
+            return
+        ids, retraits = set(), {}
+        for a in avis:
+            key, ex = a["passage_id"], a["exercice_id"]
+            r = self.results.get(key)
+            if (key not in self.regles or key not in self.documented or
+                    not instant(r["date"]) <= instant(a["date"]) <= self.cutoff):
+                self.errors.append(f"{a['id']} : rectificatif du registre incohérent")
+                continue
+            ids.add(a["id"])
+            retraits[key, ex] = a["motif"]
+        if self.errors:
+            return
+
+        self.ecartees = {t["id"] for t in self.ts.values()
+                         if (t.get("passage_id"), t["exercice_id"]) in retraits}
+        self.decisions.clear()
+        suspendues, plafonnees = [], set()
+        for when, skill, verdict, limites, essais in self.validations:
+            # On ne fabrique aucune nouvelle série. Garder les minima les plus exigeants
+            # de la série initiale, y compris si l’exercice retiré les portait.
+            minimum = max(self.seuil_effectif(t, skill, limites, "preuves_min") for t in essais)
+            valides = [t for t in essais if t["id"] not in self.ecartees and not self.missing_prerequisites(t)]
+            if len(valides) < minimum or all(t["rappel_immediat"] for t in valides):
+                suspendues.append(dict(unite=skill, preuves=verdict["preuves"]))
+                continue
+            self.decisions[skill].append(when)
+            # Une exclusion ne promeut jamais un acquis fragile.
+            plafonnees.discard(skill)
+            if verdict["statut"] == "fragile" and all(
+                    t["score"] >= self.seuil_effectif(t, skill, limites, "acquise") for t in valides):
+                plafonnees.add(skill)
+            self.states[skill] = {**verdict, "competence_id": skill, "preuves": [t["id"] for t in valides],
+                                  "score": min(t["score"] for t in valides)}
+        for skill in self.states:
+            if not self.decisions.get(skill):
+                self.states[skill] = {"competence_id": skill, "statut": "non_acquise"}
+
+        for t in self.ts.values():
+            if "evaluation_id" in t and self.missing_prerequisites(t):
+                self.ecartees.add(t["id"])
+                retraits.setdefault((t["passage_id"], t["exercice_id"]), "prerequis_suspendu")
+        notes = {}
+        for key in sorted(self.documented):
+            resultat = self.results[key]
+            if self.ecartees.isdisjoint(resultat["tentatives"]):
+                continue
+            ev = self.evals[resultat["evaluation_id"]]
+            bareme = {p["exercice_id"]: p["points"] for p in ev["bareme"]}
+            copies = {self.ts[i]["exercice_id"]: self.ts[i] for i in resultat["tentatives"]
+                      if i not in self.ecartees}
+            originale = Fraction(str(resultat["score"]))
+            note = dict(initiale=afficher_note(originale), recalculee=None, retenue=None,
+                        motifs={i: retraits[key, i] for i in bareme if i not in copies})
+            if copies and self.regles.get(key, {}).get("incident_tuteur") == "neutraliser_sans_baisse":
+                nouvelle = note_ponderee(copies, bareme)
+                note.update(recalculee=afficher_note(nouvelle), retenue=afficher_note(max(originale, nouvelle)))
+            notes[key] = note
+        # Signaler les effets indirects à reprendre, sans déclencher ni réactiver de rappel.
+        touches = {v["unite"] for v in suspendues}
+        for ident in self.ecartees:
+            touches.update(self.v.objectifs_admis(self.ex[self.ts[ident]["exercice_id"]]))
+        rappels = sorted(r["competence_id"] for r in self.data["rappels"] if r["competence_id"] in touches)
+        recommandations = sorted(r["id"] for r in self.data["recommandations"]
+                                  if r.get("competence_id") in touches and r["statut"] in {"proposee", "acceptee"})
+        projets = sorted({p["projet_id"] for p in self.data["projets"]
+                          if touches.intersection(self.v.index["projets"][p["projet_id"]]["competences"])})
+        self.rectification = dict(avis=sorted(ids), tentatives_ecartees=sorted(self.ecartees),
+                                  validations_suspendues=suspendues, fragiles_maintenues=sorted(plafonnees), notes=notes,
+                                  a_revoir=dict(rappels=rappels, recommandations=recommandations, projets=projets))
+
+
+def passage_seance(j, s):
+    if "passage_id" in s:
+        return s["passage_id"]
+    return next(j.ts[t]["passage_id"] for t in s["tentatives"]
+                if j.ts[t].get("evaluation_id") == s["evaluation_id"])
+
+
+def protection_passage(j):
+    """Une autre séance ou un changement d'objectif ne clôt pas une épreuve."""
+    if j is None:
+        return None
+    par_passage = defaultdict(list)
+    for pid, o in j.v.ouvertures.items():
+        if position(o)[0] <= j.cutoff:
+            par_passage[pid] = []
+    for s in j.data["seances"]:
+        if "statut_evaluation" in s:
+            par_passage[passage_seance(j, s)].append(s)
+    # Un résultat déclaré, même documenté, ne prouve pas la clôture.
+    # Examiner aussi les passages sans séance liée ou sans première copie.
+    for pid in j.results:
+        par_passage.setdefault(pid, [])
+    for t in j.ts.values():
+        if "passage_id" in t:
+            par_passage.setdefault(t["passage_id"], [])
+    en_attente = []
+    for pid, visites in sorted(par_passage.items()):
+        r = j.results.get(pid, {})
+        if pid in j.documented and r.get("remise_finale") and r.get("soumission_finale"):
+            if pid not in j.regles:
+                return dict(action="verifier_passage_sans_retour", passage=pid)
+            continue
+        if not visites:
+            return dict(action="verifier_passage_sans_retour", passage=pid)
+        visites.sort(key=lambda s: instant(s["debut"]))
+        s = visites[-1]
+        if any(instant(v["debut"]) == instant(s["debut"]) or "fin" not in v
+               or instant(v["fin"]) > instant(s["debut"]) for v in visites[:-1]):
+            return dict(action="verifier_passage_sans_retour", passage=pid)
+        o = j.v.ouvertures.get(pid, {})
+        ev = j.evals[s["evaluation_id"]]
+        regle = ev.get("regle_validation", {})
+        limite = instant(s["fin"]) if "fin" in s else j.cutoff
+        if (not o or o["evaluation_id"] != ev["id"] or o["concordance_sujet"] != "confirmee" or
+                regle.get("id") != o["regle_id"] or regle.get("version") != o["regle_version"] or
+                o["empreinte_sujet"] != empreinte_document(sujet_public(j.v.catalogue, ev, j.ex)) or
+                position(o)[0] > limite or (pid in j.starts and position(o) > j.starts[pid]) or
+                s["statut_evaluation"] == "soumise"):
+            return dict(action="verifier_passage_sans_retour", passage=pid)
+        if any(not any(d < position(o) for d in j.decisions[p]) for p in regle.get("prerequis", ())):
+            return dict(action="verifier_passage_sans_retour", passage=pid)
+        if s["statut_evaluation"] == "abandonnee":
+            if (s["statut"] != "terminee" or "fin" not in s or
+                    any(t.get("passage_id") == pid and position(t)[0] > limite for t in j.ts.values())):
+                return dict(action="verifier_passage_sans_retour", passage=pid)
+            continue
+        en_attente.append(dict(action="reprendre_sans_retour", seance=s["id"], passage=pid,
+                               regle=o["regle_id"], version=o["regle_version"], evaluation=ev["id"],
+                               etat=s["statut_evaluation"]))
+    if len(en_attente) > 1:
+        return dict(action="identifier_passage_sans_retour")
+    return en_attente[0] if en_attente else None

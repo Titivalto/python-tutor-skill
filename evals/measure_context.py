@@ -6,6 +6,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 from statistics import median
+from itertools import combinations
 
 
 def metadata_text(skill):
@@ -41,12 +42,12 @@ def usage(rows):
     result = {}
     for arm, cases in arms.items():
         result[arm] = {"n": len(cases), "median": {k: median(v[k] for v in cases.values()) for k in next(iter(cases.values()))}}
-    if "v11" in arms and "v12" in arms:
-        common = sorted(arms["v11"].keys() & arms["v12"].keys())
+    for a, b in combinations(sorted(arms), 2):
+        common = sorted(arms[a].keys() & arms[b].keys())
         if common:
-            result["v12-minus-v11-paired"] = {"n": len(common), "median": {
-                k: median(arms["v12"][s][k] - arms["v11"][s][k] for s in common)
-                for k in next(iter(arms["v11"].values()))}}
+            result[f"{b}-minus-{a}-paired"] = {"n": len(common), "median": {
+                k: median(arms[b][s][k] - arms[a][s][k] for s in common)
+                for k in next(iter(arms[a].values()))}}
     return result
 
 

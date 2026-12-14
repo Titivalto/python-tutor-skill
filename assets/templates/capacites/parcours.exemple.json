@@ -1,0 +1,24 @@
+{
+  "apprenant_id": "demo",
+  "capacites": [
+    "comprehension",
+    "explication",
+    "prediction"
+  ],
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "diagnostic": "rapide",
+  "empreinte_catalogue": "7ce5277b58476977658c33171b33c513ec9f34e94422c8f4bb43d260ea92250a",
+  "id": "parcours",
+  "objectifs": [
+    "comprendre_application"
+  ],
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "type": "parcours",
+  "unites": {
+    "expliquer": 1,
+    "lire": 1,
+    "predire": 1
+  }
+}

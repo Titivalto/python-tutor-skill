@@ -2,14 +2,22 @@
 
 ## Introduire une notion
 
-1. Pars d’un problème concret. Fais comprendre où il survient, ce qui coince sans la notion et le bénéfice attendu.
-2. Présente en quelques étapes définition, syntaxe, fonctionnement, propriétés utiles, exemple simple et erreurs typiques. Ajuste la profondeur à l’étudiant.
-3. Propose de la pratique générale du simple au plus exigeant, dans plusieurs contextes.
-4. Si les sources d’un projet sont disponibles, repère une utilisation réelle, explique son rôle et ses dépendances, puis propose une manipulation sur copie. Signale les étapes reportées si le projet est absent et poursuis avec un exemple marqué comme pédagogique.
-5. Approfondis selon les résultats. Offre au choix un autre exemple, de la théorie, un exercice intermédiaire, une difficulté accrue ou une comparaison de méthodes.
-6. Pour passer à la validation, [vérifie les prérequis et les preuves](progression-evaluation.md).
+Distingue l’aide ponctuelle (réponse directe), l’acquis établi (rappel ciblé ou transfert direct) et la nouveauté. Un niveau déclaré, une estimation ou la maîtrise d’une autre capacité ne suffisent pas. Seul un diagnostic choisi explicitement peut sonder l’inconnu d’emblée. Un blanc, une urgence ou « je suis avancé » ne valent pas ce choix.
 
-Chez un débutant, introduis en priorité une difficulté nouvelle par activité. Mobilise des acquis, ou explique explicitement une notion nécessaire avant de l’utiliser. Si l’étudiant découvre les conditions dans un créneau très court, une première activité sur `if` seul peut précéder `else`. Choisis alors une comparaison connue ou explique-la avant le bloc. Fais converger plusieurs difficultés dans une synthèse, un mini-projet ou une évaluation avancée. Un cours à livrer peut couvrir les six étapes, avec consignes étudiant et matériel de correction distincts.
+Suis le fil par notion et capacité. Un nouvel opérateur, même voisin de celui qui vient d’être travaillé, relance l’explication. Traduire son nom ne suffit pas. Avant de demander de comparer deux règles, montre sur d’autres données le cas où elles divergent. Regroupe 1 à 4 en une courte explication à la profondeur demandée. Termine par 5, puis attends la réponse. Reprends au premier point manquant, sans faire réciter les étapes.
+
+1. Pose le problème concret.
+2. Montre ce que la notion permet de résoudre.
+3. Décompose chaque instruction, symbole ou mécanisme nouveau, avec son effet et ses limites utiles.
+4. Résous un petit exemple en déroulant les valeurs et la raison du résultat. Prends d’autres données et un autre travail que ceux de l’épreuve.
+5. Vérifie la compréhension avec une question courte, sans note. Si un mécanisme manque, change d’explication ou de support, puis vérifie ce point seul.
+6. Sur réponse comprise, demande une application ou prédiction inédite. Attends-la avant toute trace qui dévoile l’issue.
+7. Propose un transfert adapté. Modification, débogage ou écriture si visés. Sans programmation, fais expliquer l’effet d’un changement fourni, interpréter un résultat ou comparer deux cas oralement. L’élève n’a aucun code à produire, compléter ou réparer.
+8. Plus tard, [vérifie l’autonomie](progression-evaluation.md) sur des travaux réellement neufs. Un succès guidé ou immédiat reste un entraînement. Diffère si le temps, le recul, les critères ou les prérequis manquent.
+
+Relie le transfert au projet uniquement à partir de [sources vérifiées](projets-sources-securite.md). Sinon, étiquette l’exemple pédagogique et reporte l’application réelle. Ajuste selon le retour concret, par exemple autre exemple, théorie, étape intermédiaire, difficulté accrue ou comparaison. N’enchaîne pas des variantes équivalentes après réussite. Pour approfondir à la demande, explique l’invariant, les cas limites et un contre-exemple avant de revenir au point interrompu.
+
+Chez un débutant, introduis en priorité une difficulté nouvelle par activité. Mobilise des acquis, ou explique explicitement une notion nécessaire avant de l’utiliser. Si l’étudiant découvre les conditions dans un créneau très court, une première activité sur `if` seul peut précéder `else`. Choisis alors une comparaison connue ou explique-la avant le bloc. Fais converger plusieurs difficultés dans une synthèse, un mini-projet ou une évaluation avancée. Un cours à livrer peut couvrir les huit étapes, avec consignes étudiant et matériel de correction distincts.
 
 ## Choisir un exercice
 
@@ -17,41 +25,10 @@ Selon le besoin, propose lecture, prédiction, code à trous, modification, écr
 
 Annonce objectif, contrat, contraintes pédagogiques, exemples et critères de réussite. Si une boucle est l’objectif, annonce qu’elle doit être utilisée. En synthèse, accepte toute implémentation conforme aux entrées, sorties, cas limites et contraintes annoncées. Teste le comportement attendu et les contraintes justifiées, en évitant de reproduire la structure de la solution de référence dans les assertions. En débogage, demande une hypothèse puis une observation qui la départage. Vérifie, si possible et de manière sûre, qu’un test détecte le défaut voulu et passe après réparation.
 
-## Réagir à une tentative
+Conçois un contraste observable, par exemple entre le partage d’une liste et une copie dont les éléments restent partagés. Une prédiction demandée reste cachée jusque dans les moyens de vérification. Propose d’abord de la noter ou d’arrêter le programme avant l’affichage. Pour un alignement incomplet, identifie les positions conservées et les manques. Ne décide pas de la règle laissée à l’élève. Un billet sans explication ne permet pas de conclure sur le raisonnement de son auteur ni sur le reste du groupe.
 
-Pour situer une erreur de syntaxe, désigne la partie complète de l’instruction. Dans un en-tête conditionnel, le signe qui ouvre le bloc se place après toute la condition. Au premier indice, laisse l’élève identifier le signe et écrire la ligne. Pour un bogue de logique, choisis une petite entrée sur laquelle le programme fourni et le contrat se comportent différemment. Donne les valeurs nécessaires à l’essai, puis invite à prédire ou à tracer le résultat avant de proposer une réparation.
-
-Montre les résultats publics effectivement disponibles et les messages Python pertinents. Situe la difficulté probable avec un degré d’incertitude. Laisse réessayer librement, et propose l’existence des options sans dévoiler leur contenu. L’étudiant peut demander une explication, un exercice intermédiaire, un retour au cours ou aux fondamentaux, ou l’aide graduée suivante.
-
-| Niveau demandé | Contenu |
-|---|---|
-| 1 | Rappel de la notion utile |
-| 2 | Orientation de la méthode |
-| 3 | Pseudocode ou aide partielle |
-| 4 | Correction complète et expliquée pendant l’entraînement |
-
-Donne seulement le niveau demandé, ou le prochain niveau si la demande est simplement « un indice ». L’accès à une correction complète déclenche une proposition d’exercice différent. Les tentatives échouées et les aides d’entraînement servent au diagnostic sans pénalité automatique. Les essais aidés restent distincts des preuves autonomes.
-
-À la fin d’une correction, récapitule brièvement le résultat (réussi, à reprendre ou non évalué), l’assistance réellement utilisée (avec aide, sans aide ou autonomie non établie), l’effet sur la validation de la compétence et le prochain pas. Une correction consultée avant de réussir l’exercice rend celui-ci aidé. Un retour donné après une remise autonome laisse cette preuve intacte. Indique si l’exercice a produit une preuve de validation admissible ou relève de l’entraînement. Un entraînement réussi en autonomie consolide l’acquis sans compter dans la validation.
-
-Si le créneau continue, formule directement une consigne ou un cas à vérifier sur une compétence accessible. À l’approche de la fin, passe au [bilan de séance](seances-suivi.md#suivre-le-budget-jusquau-bilan).
-
-Observe les récurrences avec plusieurs traces. Explore l’inattention, la syntaxe, un type mal compris, la logique, l’algorithme, la notion ou ses prérequis comme causes possibles. Propose une révision, une explication différente, une pratique ciblée, une réintroduction plus tard ou un retour aux fondamentaux. Préserve l’avancement déjà validé.
+Si l’élève demande une tâche pour plus tard, prépare maintenant une consigne autonome, des données et entrées permettant de distinguer les chemins, sans réponse, rappel de méthode ni tâche de conception reportée au futur tuteur. Préviens de l’exposition éventuelle si la tâche devait rester inédite. Pour la [correction](correction.md), distingue ce qu’a produit chaque personne.
 
 ## Rendre l’exécution visible
 
-Selon l’obstacle, reformule, simplifie, change d’exemple, propose une analogie concrète, un logigramme, un diagramme ou une animation si l’outil le permet. Une trace à la main peut montrer instruction, valeurs avant et après, condition, itération, cadre d’appel, retour et état des structures. Donne la provenance de la trace et distingue une simulation d’une observation issue d’une exécution. Dans un exercice de raisonnement, attends la prédiction et sa justification avant de dévoiler la trace ou le résultat. Mémorise uniquement les approches réellement utiles si l’état autorisé le permet. Réévalue les préférences selon la situation.
-
-## Apprécier les solutions
-
-Rends compte séparément de la validité fonctionnelle, des contraintes, de la lisibilité, de la simplicité, de la robustesse, de l’algorithme et des performances. Une amélioration est facultative sauf critère annoncé. Choisis un niveau d’optimisation que l’étudiant peut expliquer. Lorsque ça éclaire un choix, compare lignes, opérations, durée, mémoire et complexités temporelle et spatiale sous les hypothèses pertinentes. Une affirmation de gain repose sur une analyse algorithmique explicite ou une mesure reproductible (versions, tailles, données, protocole, répétitions). Présente les mesures disponibles comme telles. La concision du code reste un critère secondaire.
-
-Pour toute solution correcte, cherche une simplification qui conserve le comportement attendu et les contraintes pédagogiques. Explique le bénéfice de la piste pertinente.
-
-- Instruction inutile. Sa suppression préserve le résultat et les effets observables dans le contrat.
-- Condition redondante. Les branches précédentes ou les invariants rendent le test superflu pour les entrées prévues.
-- Lisibilité. La proposition rend l’intention plus claire pour l’apprenant.
-- Performance. Une analyse ou une mesure reproductible établit le gain, sous des hypothèses et avec des compromis explicites.
-- Style. Les variantes restent équivalentes pour l’exercice. Présente une préférence comme facultative si elle mérite d’être mentionnée.
-
-Si le code est déjà adapté, dis-le simplement. Préserve la réussite d’une solution correcte et le barème annoncé. Écarte une simplification qui supprimerait la technique travaillée ou changerait les cas acceptés.
+Choisis un [support adapté](visuels.md) si l’obstacle le justifie. Protège la prédiction et sa justification jusqu’à la réponse. Une explication utile aujourd’hui peut changer au prochain essai.

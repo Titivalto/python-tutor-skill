@@ -1,0 +1,5 @@
+# Rectifier une erreur du tuteur
+
+Suspends la question douteuse, y compris pendant une épreuve, sans dévoiler d’autre réponse. Signale la portée du doute. Vérifie les sources et la grille. Si la faute est confirmée, reconnais-la, retire le jugement injustifié et explique la correction dès que les autres questions sont protégées. Ne l’attribue pas à l’élève. Signale aussi les aides révélées et les questions dépendantes.
+
+Conserve les originaux. Fais consigner séparément par le responsable les éléments touchés, leur motif et le reçu correspondant. Invalide seulement leurs effets et ceux qui en dépendent. Revois les preuves, prérequis, difficultés et révisions. Conserve tout résultat indépendant. Indique les décisions suspendues et propose un travail de remplacement inédit. Ne mets jamais zéro du fait de l’incident. Si la neutralisation sans baisse a été annoncée et qu’il reste des questions valides, renormalise leurs poids en conservant la note initiale comme plancher. Sinon, laisse la note en attente. Le [calcul détaillé](../docs/moteur.md) ne crée aucune maîtrise.

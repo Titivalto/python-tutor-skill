@@ -1,0 +1,115 @@
+{
+  "schema_version": "3.0.0",
+  "catalogue_id": "atelier-du-livre",
+  "catalogue_version": "1.0.0",
+  "type": "examen",
+  "evaluation": {
+    "id": "validation-predire",
+    "titre": "Prédire une condition",
+    "mode": "validation",
+    "competences": [
+      "predire"
+    ],
+    "exercices": [
+      "colis",
+      "reservation"
+    ],
+    "criteres": [
+      "Par exercice, résultat exact sur 6 points et justification sur 4."
+    ],
+    "outillage": "Réponse individuelle sans aide ni exécution.",
+    "soumission": "Confirmer la remise finale des deux réponses.",
+    "bareme": [
+      {
+        "exercice_id": "colis",
+        "points": 10
+      },
+      {
+        "exercice_id": "reservation",
+        "points": 10
+      }
+    ],
+    "regle_validation": {
+      "id": "regle-predire",
+      "version": "1.0.0",
+      "seuils": {
+        "fragile": 80,
+        "acquise": 90,
+        "preuves_min": 2
+      },
+      "criteres_pratiques": {
+        "predire": [
+          "Prédire la branche prise et justifier la comparaison."
+        ]
+      },
+      "autonomie": {
+        "sans_aide": true,
+        "inedit": true,
+        "contextes_distincts": true,
+        "rappel_differe": "au_moins_une_preuve"
+      },
+      "prerequis": [
+        "lire"
+      ],
+      "cibles": {
+        "predire": {
+          "notion_id": "borne",
+          "capacite": "prediction",
+          "portee": "python"
+        }
+      }
+    }
+  },
+  "exercices": [
+    {
+      "id": "colis",
+      "version": "1.0.0",
+      "titre": "Colis",
+      "objectif": "Prédire une condition",
+      "competences": [
+        "predire"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "prediction",
+      "minutes_estimees": 6,
+      "consigne": "Prédire la taxe pour des masses de 4, 5 et 6 kg. Justifier la limite.",
+      "code_initial": "taxe = 2 if masse > 5 else 0",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Donner les trois montants et expliquer le cas égal."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "colis"
+    },
+    {
+      "id": "reservation",
+      "version": "1.0.0",
+      "titre": "Reservation",
+      "objectif": "Prédire une condition",
+      "competences": [
+        "predire"
+      ],
+      "prerequis": [
+        "lire"
+      ],
+      "difficulte": "debutant",
+      "type": "prediction",
+      "minutes_estimees": 6,
+      "consigne": "Pour 3 places, prédire possible avec 2, 3 et 4 demandes et expliquer.",
+      "code_initial": "possible = demandes <= places",
+      "contraintes": [],
+      "exemples": [],
+      "criteres_reussite": [
+        "Distinguer égalité et dépassement de capacité."
+      ],
+      "references": [],
+      "usage": "autonome",
+      "contexte_id": "reservation"
+    }
+  ]
+}
