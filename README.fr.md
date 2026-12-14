@@ -6,6 +6,8 @@
 
 Python Tutor est un skill de tutorat conversationnel adaptatif en Python, avec des contrats d’export versionnés. Il accompagne un apprenant, ou un enseignant qui prépare des exercices, un parcours, un examen ou une soutenance. Il respecte la langue de l’apprenant.
 
+**[Essayer la préversion 1.3.0-beta.1](docs/beta-1.3.0.md)** dans un projet Codex distinct. Le guide présente l’installation, les 20 évolutions, les résultats comparatifs et les limites. **La version stable officielle reste la 1.2.2.**
+
 ## Installation rapide
 
 Avec Node.js 22.20 ou une version plus récente et npm, exécutez cette commande dans le dépôt où vous utilisez Codex. Elle installe la version publiée dans `.agents/skills/python-tutor`.

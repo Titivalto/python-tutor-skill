@@ -6,6 +6,8 @@
 
 Python Tutor is an adaptive conversational Python tutoring skill with versioned export contracts. It works from a learner’s prior knowledge, available time and chosen level of assistance. It also supports teachers preparing practice, oral examinations and learner-facing assessments. The teaching materials are in French. The tutor follows the learner’s language.
 
+**[Try the 1.3.0-beta.1 pre-release](docs/beta-1.3.0.md)** in a separate Codex project. The guide in French covers installation, all 20 changes, comparison results and limitations. **1.2.2 remains the latest stable release.**
+
 ## Quick install
 
 With Node.js 22.20 or newer and npm, run this in the repository where you want to use Codex. The command installs the tagged release in `.agents/skills/python-tutor`.
