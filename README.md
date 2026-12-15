@@ -4,6 +4,18 @@
 
 [Français](README.fr.md) · [Tests and benchmark](docs/testing.md) · [Export contracts](docs/schemas.md)
 
+## Python Tutor Lite · 1.3.0-lite.2
+
+**[Copy the short guide](python-tutor-lite/GUIDE.txt)** · [Setup](INSTALLATION.md) · [Trial notes](docs/lite.md) · [Changelog](CHANGELOG.md)
+
+Paste the guide and your question into one new chat. No code editor or Codex account is required. Try “Explain what `continue` does in two sentences. Let me predict the output before you reveal it.”
+
+Lite works with the text you share. It does not execute programs or certify skills. Short French trials on Claude Free, Gemini and signed-out ChatGPT showed differences in hint detail and length. Keep secrets and real exam materials out of the conversation.
+
+**[1.2.2](https://github.com/Titivalto/python-tutor-skill/releases/tag/v1.2.2) remains the official stable release.** Optional project setup puts Lite at `.agents/skills/python-tutor-lite/SKILL.md` alongside the original `python-tutor`.
+
+## Original Python Tutor
+
 Python Tutor is an adaptive conversational Python tutoring skill with versioned export contracts. It works from a learner’s prior knowledge, available time and chosen level of assistance. It also supports teachers preparing practice, oral examinations and learner-facing assessments. The teaching materials are in French. The tutor follows the learner’s language.
 
 **[Try the 1.3.0-beta.1 pre-release](docs/beta-1.3.0.md)** in a separate Codex project. The guide in French covers installation, all 20 changes, comparison results and limitations. **1.2.2 remains the latest stable release.**

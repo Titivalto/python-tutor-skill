@@ -4,6 +4,18 @@
 
 [English](README.md) · [Tests et benchmark](docs/testing.md) · [Contrats d’export](docs/schemas.md)
 
+## Python Tutor Lite · 1.3.0-lite.2
+
+**[Ouvrir le texte à copier](python-tutor-lite/GUIDE.txt)** · [Installation](INSTALLATION.md) · [Essais et limites](docs/lite.md) · [Historique](CHANGELOG.md)
+
+Pour une question de Python sur un petit budget de contexte, copie le guide dans une discussion neuve et ajoute ta question juste en dessous. Aucun logiciel à installer. Pour t’entraîner à l’oral, essaie par exemple « Explique en deux phrases ce que fait `continue`. Laisse-moi ensuite prédire la sortie. »
+
+Lite utilise uniquement le texte que tu choisis de fournir. Il n’exécute pas de programme et ne valide pas de compétence. Les essais ponctuels sur Claude Free, Gemini et ChatGPT sans connexion ont produit des réponses en français, avec des écarts de précision et de longueur. Ne lui confie ni secrets ni sujets d’examen réels.
+
+**La version stable officielle reste [1.2.2](https://github.com/Titivalto/python-tutor-skill/releases/tag/v1.2.2).** La copie facultative dans `.agents/skills/python-tutor-lite/SKILL.md` porte un autre nom. Ta version de `python-tutor` reste en place.
+
+## Python Tutor historique
+
 Python Tutor est un skill de tutorat conversationnel adaptatif en Python, avec des contrats d’export versionnés. Il accompagne un apprenant, ou un enseignant qui prépare des exercices, un parcours, un examen ou une soutenance. Il respecte la langue de l’apprenant.
 
 **[Essayer la préversion 1.3.0-beta.1](docs/beta-1.3.0.md)** dans un projet Codex distinct. Le guide présente l’installation, les 20 évolutions, les résultats comparatifs et les limites. **La version stable officielle reste la 1.2.2.**

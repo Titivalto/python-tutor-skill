@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0-lite.2
+
+15 décembre 2026 · Guide Lite copiable issu de la V1.3. Précision sur le saut du reste de l’itération. Le guide de la version stable et les commandes historiques restent disponibles. Les tests de Lite sont séparés.
+
 ## 1.2.2
 
 - Bound the public assessment rule, ordered subject and pseudonymous sitting to a separately retained opening record in export contract 2.2.0. Conflicting or missing evidence holds progression while preserving grades.

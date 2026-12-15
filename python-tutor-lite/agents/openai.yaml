@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Tutor Lite"
+  short_description: "Comprendre du code Python et préparer un oral"
+  default_prompt: "Utilise $python-tutor-lite pour m’expliquer une boucle Python avec un exemple simple."
