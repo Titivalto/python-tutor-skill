@@ -1,5 +1,7 @@
 # Démarrer avec Lite · Quick start
 
+[Installation rapide](INSTALLATION.fr.md) · [English setup](INSTALLATION.en.md) · [Benchmark](BENCHMARK.md)
+
 [Français](README.fr.md) · [English](README.md) · [Essais](docs/lite.md)
 
 ## Par copier-coller
